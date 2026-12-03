@@ -1,1 +1,2 @@
-.aster-footer{padding:var(--umds-space-4) var(--umds-space-6);border-block-start:1px solid var(--umds-color-border);font-size:var(--umds-type-caption-size)}
+/* Text footer is the canonical UMDS compact footer. */
+.aster-shell .umds-compact-footer{margin-block-start:auto}

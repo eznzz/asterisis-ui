@@ -1,1 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Asterisis — shell prototype</title><link rel="stylesheet" href="../theme/theme.css"></head><body data-umds-appearance="solid"><div class="aster-shell" data-collapsed="false"><aside class="aster-menu" aria-label="Workspace navigation"><strong class="aster-label">Asterisis</strong><button id="rail-toggle" aria-label="Toggle navigation" aria-expanded="true">☰</button><nav><a href="#workspace" aria-current="page" aria-label="Workspace"><span aria-hidden="true">⌂</span> <span class="aster-label">Workspace</span></a></nav><p class="aster-profile aster-label">Demo profile</p></aside><div class="aster-workspace"><main class="aster-content" id="workspace"><header><button class="aster-menu-toggle" id="menu-open" aria-haspopup="dialog" aria-controls="mobile-menu">Menu</button><h1>Workspace</h1><p>Foundation prototype · synthetic content</p><button id="theme-toggle" aria-pressed="false">Light / Dark</button></header><div class="aster-row-context"><div class="umds-row"><section class="umds-container umds-container--full"><h2>Full</h2><p>One semantic region.</p></section></div></div><div class="aster-row-context"><div class="umds-row"><section class="umds-container umds-container--half"><h2>Half A</h2></section><section class="umds-container umds-container--half"><h2>Half B</h2></section></div></div><div class="aster-row-context"><div class="umds-row umds-row--thirds"><section class="umds-container umds-container--third"><h2>Third A</h2></section><section class="umds-container umds-container--third"><h2>Third B</h2></section><section class="umds-container umds-container--third"><h2>Third C</h2></section></div></div></main><footer class="aster-footer">Asterisis UI · Foundation prototype</footer></div></div><dialog class="aster-mobile-menu" id="mobile-menu" aria-label="Workspace navigation"><form method="dialog"><button>Close</button></form><nav><a href="#workspace" onclick="this.closest('dialog').close()">Workspace</a></nav></dialog><script type="module" src="../theme/modules/app-shell/shell.js"></script></body></html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Asterisis UI — Foundation</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../theme/theme.css"><script defer src="../upstream/umds/script.js"></script><script defer src="../theme/modules/app-shell/shell.js"></script></head>
+<body data-umds-layout="unified" data-umds-appearance="solid" data-umds-wallpaper="midnight" data-umds-typography="standard">
+<div class="umds-wallpaper-layer" aria-hidden="true"></div>
+<div class="app umds-shell-compact aster-shell" data-umds-account="asterisis-preview" data-rail-mode="expanded" data-umds-unread="0">
+<button type="button" class="burger umds-mobile-burger" id="umdsMobileBurger" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><div class="umds-mobile-overlay" hidden></div>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo"><div class="sidebar__logo-mark"><i class="fa-solid fa-chart-line"></i></div><span class="sidebar__logo-text">Asterisis</span></div>
+    <nav id="umdsPrimaryNav" class="sidebar__nav" aria-label="Основная навигация">
+      <ul>
+<li><a href="#overview" class="active" aria-current="page" aria-label="Главная"><span class="umds-nav-glyph"><i class="fa-solid fa-house icon" aria-hidden="true"></i></span><span class="umds-nav-label">Главная</span></a></li>
+<li><a href="#layout" aria-label="Контейнеры"><span class="umds-nav-glyph"><i class="fa-solid fa-chart-line icon" aria-hidden="true"></i></span><span class="umds-nav-label">Контейнеры</span></a></li>
+<li><span class="umds-nav-inactive-module" role="link" aria-disabled="true" aria-label="Модули"><i class="fa-solid fa-folder-open icon" aria-hidden="true"></i><span class="umds-nav-label">Модули</span></span></li>
+</ul>
+    </nav>
+    <button type="button" class="umds-rail-toggle" aria-label="Свернуть меню" aria-controls="umdsPrimaryNav" aria-expanded="true"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <div class="sidebar__footer"><div class="user-menu" id="userMenu">
+        <button class="user-menu__trigger" id="userTrigger" aria-label="Личный кабинет" aria-controls="userDropdown" aria-expanded="false" type="button">
+          <span class="avatar" aria-hidden="true">А</span><span class="name">Профиль</span>
+        </button>
+        <div class="user-menu__dropdown" id="userDropdown">
+          <div class="user-menu__header"><div class="avatar">А</div><div class="info"><strong>Администратор</strong><small>demo@example.com</small></div></div>
+          <ul class="user-menu__list">
+            <li><button type="button" id="umdsProfileOpen"><i class="fa-solid fa-user icon" aria-hidden="true"></i> Мой профиль</button></li>
+            <li><button type="button" id="umdsThemeOpen"><i class="fa-solid fa-desktop icon" aria-hidden="true"></i> Системная тема <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></li>
+            <li class="divider" aria-hidden="true"></li>
+            <li><button type="button" disabled aria-disabled="true"><i class="fa-solid fa-right-from-bracket icon" aria-hidden="true"></i> Выйти (демо)</button></li>
+          </ul>
+          <div id="umdsProfilePanel" hidden><button type="button" data-umds-back>← Назад</button><h3>Мой профиль</h3><p>Администратор · demo@example.com</p><p>Персональные данные (демо)</p></div>
+          <div id="umdsThemePanel" hidden><h3 tabindex="-1">Системная тема</h3>
+            <div class="essential-controls umds-theme-controls"><fieldset class="umds-radio-group"><legend>Цветовая тема</legend><label><input type="radio" name="umds-theme-choice" value="light"> Светлая</label><label><input type="radio" name="umds-theme-choice" value="dark"> Тёмная</label><label><input type="radio" name="umds-theme-choice" value="auto" aria-describedby="umdsAutoThemeNote"> Автоматически</label><small id="umdsAutoThemeNote">По системной теме устройства</small></fieldset>
+            <div class="umds-theme-group"><label class="umds-switch"><input type="checkbox" role="switch" id="umdsGlass"><span class="umds-track" aria-hidden="true"></span><span>Режим стекла</span></label><fieldset id="umdsWallpaperPicker" hidden><legend>Фон</legend><div class="umds-wallpaper-switcher"><button type="button" id="umdsWallpaperPrev" aria-label="Предыдущий фон"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><div class="umds-wallpaper-specimen"><div class="umds-wallpaper-preview" aria-hidden="true"></div><span id="umdsWallpaperName" role="status" aria-live="polite">Midnight Depth</span><div class="umds-wallpaper-indicators" aria-hidden="true"><span data-wallpaper-indicator="midnight"></span><span data-wallpaper-indicator="aurora"></span><span data-wallpaper-indicator="pietra"></span></div></div><button type="button" id="umdsWallpaperNext" aria-label="Следующий фон"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></fieldset></div><fieldset class="umds-radio-group"><legend>Размер шрифта</legend><label><input type="radio" name="umds-type-choice" value="small"> Мелкий</label><label><input type="radio" name="umds-type-choice" value="standard"> Стандартный</label><label><input type="radio" name="umds-type-choice" value="large"> Крупный</label></fieldset></div>
+            <button type="button" data-umds-back><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Назад</button>
+          </div>
+        </div>
+      </div></div>
+  </aside>
+<div class="main">
+<main class="content" id="main-content">
+<header id="overview"><h1 class="umds-compact-title">Рабочее пространство</h1><p class="umds-compact-description">Asterisis UI · демонстрационный каркас</p></header>
+<section class="aster-intro" aria-labelledby="intro-title"><h2 id="intro-title">Глобальная оболочка</h2><p>Единая навигация, контент и футер. Настройки оформления доступны в профиле.</p></section>
+<section id="layout" class="aster-layout" aria-labelledby="layout-title"><h2 id="layout-title">Семантические контейнеры</h2>
+<div class="umds-row"><section class="umds-container umds-container--full"><h3>Full</h3><p>Одна область на всю ширину.</p></section></div>
+<div class="umds-row"><section class="umds-container umds-container--half"><h3>Half A</h3><p>Первая половина.</p></section><section class="umds-container umds-container--half"><h3>Half B</h3><p>Вторая половина.</p></section></div>
+<div class="umds-row umds-row--thirds"><section class="umds-container umds-container--third"><h3>Third A</h3><p>Первая область.</p></section><section class="umds-container umds-container--third"><h3>Third B</h3><p>Вторая область.</p></section><section class="umds-container umds-container--third"><h3>Third C</h3><p>Третья область.</p></section></div></section>
+</main><footer class="umds-compact-footer"><span>© 2026 Asterisis UI · Foundation</span><nav aria-label="Дополнительная навигация"><a href="https://github.com/eznzz/asterisis-ui">Репозиторий</a><a href="https://github.com/eznzz/asterisis-ui/blob/main/CURRENT.md">Статус</a></nav></footer></div></div></body></html>

@@ -1,10 +1,9 @@
 const {test,expect}=require('@playwright/test');
 for(const width of [320,390,768,1024,1280,1920,2560,3440,3840,5120,7680]){
  test('workspace geometry '+width,async({page})=>{
-  await page.setViewportSize({width,height:900});
-  await page.goto('/preview/');
-  const actual=await page.locator('.aster-shell').boundingBox();
-  expect(Math.abs(actual.width-Math.min(width,3072,Math.max(1920,width*.8)))).toBeLessThan(1);
+  await page.setViewportSize({width,height:900});await page.goto('/preview/');
+  const box=await page.locator('.aster-shell').boundingBox();
+  expect(Math.abs(box.width-Math.min(width,3072,Math.max(1920,width*.8)))).toBeLessThan(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   const rows=await page.locator('.umds-row').evaluateAll(rows=>rows.map(r=>({width:r.clientWidth,tracks:getComputedStyle(r).gridTemplateColumns.split(' ').length})));
   expect(rows[1].tracks).toBe(rows[1].width<916?1:2);
@@ -12,27 +11,31 @@ for(const width of [320,390,768,1024,1280,1920,2560,3440,3840,5120,7680]){
  });
 }
 test('theme, fonts and desktop navigation',async({page},info)=>{
- await page.setViewportSize({width:1440,height:900});
- const errors=[]; page.on('pageerror',e=>errors.push(e.message)); page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
- await page.goto('/preview/');
+ await page.setViewportSize({width:1440,height:900});await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+ await page.goto('/preview/');await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();
+ await page.locator('input[name=umds-theme-choice][value=light]').check();
  const light=await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor);
- await page.locator('#theme-toggle').click();
- await expect(page.locator('body')).toHaveClass(/dark/);
+ await page.locator('input[name=umds-theme-choice][value=dark]').check();await expect(page.locator('body')).toHaveClass(/dark/);
  expect(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe(light);
- expect(await page.evaluate(async()=>{const f=await document.fonts.load('16px Inter','Workspace');return f.some(x=>x.status==='loaded')})).toBeTruthy();
- await page.locator('#rail-toggle').click();
- await expect(page.locator('.aster-shell')).toHaveAttribute('data-collapsed','true');
- expect(Math.round((await page.locator('.aster-menu').boundingBox()).width)).toBe(56);
- await page.screenshot({path:info.outputPath('desktop-dark.png'),fullPage:true});
- expect(errors).toEqual([]);
+ expect(await page.evaluate(async()=>{const f=await document.fonts.load('16px Inter','Workspace Рабочее');return f.some(x=>x.status==='loaded')})).toBeTruthy();
+ await page.keyboard.press('Escape');await page.keyboard.press('Escape');
+ await page.locator('.umds-rail-toggle').click();await expect(page.locator('.aster-shell')).toHaveAttribute('data-rail-mode','collapsed');
+ await expect.poll(async()=>Math.round((await page.locator('.sidebar').boundingBox()).width)).toBe(56);
+ await page.screenshot({path:info.outputPath('desktop-dark.png'),fullPage:true});expect(errors).toEqual([]);
 });
-test('mobile modal keyboard and focus',async({page},info)=>{
- await page.setViewportSize({width:390,height:844});
- await page.goto('/preview/');
- await page.locator('#menu-open').click();
- await expect(page.locator('#mobile-menu')).toBeVisible();
- await page.screenshot({path:info.outputPath('mobile-menu.png')});
- await page.keyboard.press('Escape');
- await expect(page.locator('#mobile-menu')).not.toBeVisible();
- await expect(page.locator('#menu-open')).toBeFocused();
+test('mobile drawer keyboard and focus',async({page},info)=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/preview/');await page.locator('#umdsMobileBurger').click();
+ await expect(page.locator('#sidebar')).toBeVisible();await page.screenshot({path:info.outputPath('mobile-menu.png')});
+ await page.keyboard.press('Escape');await expect(page.locator('#umdsMobileBurger')).toHaveAttribute('aria-expanded','false');await expect(page.locator('#umdsMobileBurger')).toBeFocused();
+});
+test('appearance, wallpapers and persisted preferences',async({page},info)=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto('/preview/');await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();
+ await page.locator('input[name=umds-theme-choice][value=light]').check();
+ await page.locator('#umdsGlass').check();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
+ await page.locator('#umdsWallpaperNext').click();await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','aurora');
+ await page.locator('#umdsWallpaperNext').click();await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','pietra');
+ await page.locator('input[name=umds-type-choice][value=large]').check();
+ await page.reload();await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','pietra');await expect(page.locator('body')).toHaveAttribute('data-umds-typography','large');
+ await page.screenshot({path:info.outputPath('desktop-liquid.png'),fullPage:true});
 });

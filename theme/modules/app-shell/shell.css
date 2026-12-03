@@ -1,1 +1,4 @@
-.aster-shell{inline-size:min(100%,3072px,max(1920px,80vw));margin-inline:auto;min-block-size:100vh;display:grid;grid-template-columns:var(--umds-rail-expanded) minmax(0,1fr)}.aster-shell[data-collapsed=true]{grid-template-columns:var(--umds-rail-collapsed) minmax(0,1fr)}.aster-workspace{min-inline-size:0;display:flex;flex-direction:column}.aster-menu-toggle{display:none}@media(max-width:767px){.aster-shell,.aster-shell[data-collapsed=true]{grid-template-columns:minmax(0,1fr)}.aster-menu-toggle{display:inline-block}.aster-shell>.aster-menu{display:none}}@media(min-width:768px){.aster-mobile-menu{display:none}}
+/* Product shell geometry follows the pinned Continuous Workspace contract. */
+.aster-shell{inline-size:min(100%,3072px,max(1920px,80vw));margin-inline:auto}
+.aster-shell>.main{min-inline-size:0;flex:1 1 0;display:flex;flex-direction:column}
+.aster-shell .content{flex:1 0 auto}
