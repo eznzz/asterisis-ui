@@ -19,3 +19,6 @@ Run #8 (47098794684, 24abd68) completed successfully; owner reports visual shell
 
 ## ASTERISIS-01.7.1 — Owner visual corrections
 Run #9 (47100170551, 69c7d06) completed successfully. Owner requests Dashboard icon/label spacing and removal of Notification Center border in Liquid mode. Add one shared consumer stylesheet to preview and generated catalog; use canonical spacing token, remove decorative popup outline and rim only in active Liquid (retain elevation and functional borders/focus; Solid unchanged), remove full center outer border. Add regression for actual gap, catalog/preview popup borders, full center and Solid restoration. No changes to pinned UMDS or VDMS. New CI/Pages and visual confirmation pending.
+
+## ASTERISIS-01.7.2 — Visual Regression Fix
+Run #10 (47100812495, b876986) completed with 18/19 passing; Dashboard 8px spacing assertions passed, but the new Liquid notification scenario stopped at an ambiguous selector matching both glass and notification switches. Pages deployment skipped. Scope the locator to the label containing #umdsGlass in all catalog scenarios; retain actual pointer interaction and all visual assertions. No CSS or product behavior changes. New CI/Pages and owner visual confirmation pending. No external repo writes.

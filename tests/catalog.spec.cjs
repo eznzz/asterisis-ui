@@ -17,7 +17,7 @@ test('canonical catalog inventory and local assets',async({page},info)=>{
 test('catalog shares appearance preferences and mobile shell',async({page},info)=>{
  await page.setViewportSize({width:1440,height:900});await page.goto('/preview/');
  await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();await page.locator('input[name=umds-theme-choice][value=dark]').check();
- await page.locator('label.umds-switch .umds-track').click();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
+ await page.locator('label.umds-switch:has(#umdsGlass) .umds-track').click();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
  await page.goto('/components/');await expect(page.locator('body')).toHaveClass(/dark/);await expect(page.locator('.page > .umds-liquid-sheet')).toBeVisible();
  await page.setViewportSize({width:390,height:844});await page.locator('#umdsMobileBurger').click();await expect(page.locator('#sidebar')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('#umdsMobileBurger')).toBeFocused();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
@@ -32,7 +32,7 @@ test('Dashboard icon spacing and Liquid notification outline',async({page},info)
  expect(label.x-(icon.x+icon.width)).toBeGreaterThanOrEqual(7);
  await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();
  await page.locator('input[name=umds-theme-choice][value=light]').check();
- await page.locator('label.umds-switch .umds-track').click();
+ await page.locator('label.umds-switch:has(#umdsGlass) .umds-track').click();
  await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
  await page.keyboard.press('Escape');await page.keyboard.press('Escape');
  await page.locator('#notification-demo .umds-notification-trigger').click();
@@ -45,7 +45,7 @@ test('Dashboard icon spacing and Liquid notification outline',async({page},info)
  await expect(page.locator('#notifications')).toHaveCSS('border-top-width','0px');
  await page.screenshot({path:info.outputPath('notification-liquid-borderless.png')});
  await page.keyboard.press('Escape');await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();
- await page.locator('label.umds-switch .umds-track').click();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','solid');
+ await page.locator('label.umds-switch:has(#umdsGlass) .umds-track').click();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','solid');
  await page.keyboard.press('Escape');await page.keyboard.press('Escape');await page.locator('.umds-desktop-notifications').click();
  await expect(page.locator('#umdsNotificationPopup')).toHaveCSS('border-top-width','1px');
 });
