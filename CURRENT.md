@@ -31,3 +31,6 @@ Owner mobile screenshot shows Подтвердить breaking inside the word in
 
 ## ASTERISIS-01.7.5 — Liquid CSS specificity fix
 Run #12 (47102692543) 19/21; run #13 (47102949167, dcafb44) 23/25. All four mobile source-action widths passed; both Light/Dark outline tests failed on the desktop bell's computed inset shadow. Pages correctly skipped. Replace overlapping notification overrides with scoped material rules: neutralize rim tokens locally, explicitly prioritize decorative border/shadow declarations over upstream :is() specificity and ID rules, retain popup elevation, focus outlines, Solid behavior and functional borders. Keep all 25 scenarios; extend checks to catalog wrapper and mobile action menu. New push triggers full CI. Actual new results and device visual acceptance pending. No upstream or VDMS writes.
+
+## ASTERISIS-01.7.6 — Notification press feedback
+CI #14 (47104020867, 64c5e3e) passed 25/25 in 12.7s and Pages deployment succeeded. Owner requests missing press feedback on Notification Center. Restore visible active/expanded surface tint and canonical scale(.97) in Liquid, with motion token transition and reduced-motion fallback. No decorative rim restored; Solid unchanged. Add desktop and mobile press regression scenarios; new total 27. New CI/Pages and device acceptance pending. No writes outside asterisis-ui.

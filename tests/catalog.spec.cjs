@@ -74,3 +74,25 @@ for(const theme of ['light','dark']){
   await page.screenshot({path:info.outputPath('notification-mobile-liquid-'+theme+'.png')});
  });
 }
+
+for(const width of [390,1440]){
+ test('Liquid bell press feedback '+width,async({page},info)=>{
+  await page.setViewportSize({width:1440,height:900});await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/preview/');
+  await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();
+  await page.locator('label.umds-switch:has(#umdsGlass) .umds-track').click();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
+  await page.keyboard.press('Escape');await page.keyboard.press('Escape');await page.setViewportSize({width,height:900});
+  const bell=page.locator(width<768?'.umds-mobile-notifications':'.umds-desktop-notifications');
+  const box=await bell.boundingBox();await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+  const bg=await bell.evaluate(el=>getComputedStyle(el).backgroundColor);
+  await page.mouse.down();
+  try{
+   await expect.poll(()=>bell.evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).a)).toBeLessThan(.99);
+   await expect.poll(()=>bell.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe(bg);
+   await expect.poll(()=>bell.evaluate(el=>getComputedStyle(el).boxShadow)).toBe('none');
+  }finally{await page.mouse.up()}
+  await expect(bell).toHaveAttribute('aria-expanded','true');await expect(page.locator('#umdsNotificationPopup')).toBeVisible();
+  await page.keyboard.press('Escape');await expect(bell).toHaveAttribute('aria-expanded','false');
+  await page.emulateMedia({reducedMotion:'reduce'});await page.mouse.down();
+  try{await expect(bell).toHaveCSS('transform','none')}finally{await page.mouse.up()}
+ });
+}

@@ -20,3 +20,17 @@ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-catalog-shell 
  border-color:transparent !important;
  box-shadow:none !important;
 }
+
+/* Press feedback is a surface tint, not a decorative rim. Keep it visible on
+   touch and keyboard activation; retain the canonical 0.97 press scale. */
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-trigger:not(:disabled):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *):active,
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-trigger:not(:disabled):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *)[aria-expanded="true"]{
+ background-color:var(--umds-color-selected-bg);
+}
+@media(prefers-reduced-motion:no-preference){
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-trigger:not(:disabled):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){transition:transform var(--umds-motion-close) var(--umds-motion-ease),background-color var(--umds-motion-close) var(--umds-motion-ease)}
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-trigger:not(:disabled):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *):active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-trigger{transition:none;transform:none}
+}
