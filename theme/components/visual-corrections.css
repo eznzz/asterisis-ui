@@ -9,3 +9,19 @@ body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=uni
  border:0;
  box-shadow:none;
 }
+
+/* Notification-specific decorative outlines: trigger, popup and nested actions.
+   Keep keyboard focus outlines intact and preserve the Solid fallback. */
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-trigger:not([data-umds-glass-surface=solid]):not([data-umds-glass-surface=solid] *){
+ border-color:transparent;
+ box-shadow:none;
+}
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-panel .umds-notification-context:not([data-umds-glass-surface=solid]){
+ border-color:transparent;
+ box-shadow:var(--umds-shadow-popover);
+}
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-catalog-shell #notification-center,
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-catalog-shell #notification-center > .panel{
+ border-color:transparent;
+ box-shadow:none;
+}

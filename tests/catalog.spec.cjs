@@ -49,3 +49,27 @@ test('Dashboard icon spacing and Liquid notification outline',async({page},info)
  await page.keyboard.press('Escape');await page.keyboard.press('Escape');await page.locator('.umds-desktop-notifications').click();
  await expect(page.locator('#umdsNotificationPopup')).toHaveCSS('border-top-width','1px');
 });
+
+for(const theme of ['light','dark']){
+ test('Liquid notification decorative outlines '+theme,async({page},info)=>{
+  await page.setViewportSize({width:1440,height:900});await page.goto('/preview/');
+  await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();
+  await page.locator('input[name=umds-theme-choice][value='+theme+']').check();
+  await page.locator('label.umds-switch:has(#umdsGlass) .umds-track').click();
+  await expect(page.locator('body')).toHaveAttribute('data-liquid-capable','true');
+  await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
+  await page.keyboard.press('Escape');await page.keyboard.press('Escape');
+  async function noRim(locator){
+   await expect(locator).toBeVisible();
+   const style=await locator.evaluate(el=>{const s=getComputedStyle(el);return {border:['Top','Right','Bottom','Left'].map(side=>({width:parseFloat(s['border'+side+'Width']),color:s['border'+side+'Color']})),shadow:s.boxShadow}});
+   expect(style.border.every(b=>b.width===0||b.color==='rgba(0, 0, 0, 0)'||b.color==='transparent')).toBeTruthy();
+   expect(style.shadow).not.toContain('inset');
+  }
+  const desktop=page.locator('.umds-desktop-notifications');await noRim(desktop);await desktop.click();await noRim(page.locator('#umdsNotificationPopup'));
+  await page.locator('#umdsPopupMore').click();await noRim(page.locator('#umdsPopupActions'));
+  await page.screenshot({path:info.outputPath('notification-liquid-'+theme+'.png')});
+  await page.goto('/components/');const catalog=page.locator('#notification-demo .umds-notification-trigger');await noRim(catalog);await catalog.click();await noRim(page.locator('#notification-panel'));
+  await page.locator('#notification-panel [data-notification-more]').click();await noRim(page.locator('#notification-actions'));
+  await page.goto('/preview/');await page.setViewportSize({width:390,height:844});const mobile=page.locator('.umds-mobile-notifications');await noRim(mobile);await mobile.click();await noRim(page.locator('#umdsNotificationPopup'));
+ });
+}

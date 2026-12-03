@@ -22,3 +22,6 @@ Run #9 (47100170551, 69c7d06) completed successfully. Owner requests Dashboard i
 
 ## ASTERISIS-01.7.2 — Visual Regression Fix
 Run #10 (47100812495, b876986) completed with 18/19 passing; Dashboard 8px spacing assertions passed, but the new Liquid notification scenario stopped at an ambiguous selector matching both glass and notification switches. Pages deployment skipped. Scope the locator to the label containing #umdsGlass in all catalog scenarios; retain actual pointer interaction and all visual assertions. No CSS or product behavior changes. New CI/Pages and owner visual confirmation pending. No external repo writes.
+
+## ASTERISIS-01.7.3 — Notification Liquid outline refinement
+Run #11 (47101679662, 5d845d4) completed successfully; owner confirms Dashboard spacing fixed but notification outline persists. Earlier checks covered popup border width only, not trigger border or inset shadows. Extend scoped Liquid overrides to desktop/mobile/catalog notification triggers, nested actions and catalog notification specimen wrapper; preserve focus outlines, Solid fallback and popup elevation. Add Light/Dark computed-style tests for transparent/zero borders and absence of inset shadows across desktop/mobile/catalog. New CI and owner confirmation pending; no upstream or VDMS writes.
