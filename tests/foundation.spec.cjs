@@ -72,3 +72,17 @@ test('mobile notification popup and drawer coordination',async({page},info)=>{
  const box=await panel.boundingBox();expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(391);await page.screenshot({path:info.outputPath('notification-mobile.png')});
  await page.keyboard.press('Escape');await expect(panel).toBeHidden();await expect(bell).toBeFocused();
 });
+
+for(const width of [320,375,390,430]){
+ test('mobile source event action fits without word breaks '+width,async({page},info)=>{
+  await page.setViewportSize({width,height:844});await page.goto('/preview/');
+  for(const button of await page.locator('.aster-event-grid [data-ack-event]').all()){
+   await expect(button).toBeVisible();await expect(button).toHaveCSS('white-space','nowrap');
+   const metrics=await button.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);const b=el.getBoundingClientRect(),t=r.getBoundingClientRect(),c=el.closest('td').getBoundingClientRect();return {lines:r.getClientRects().length, fits:t.width<=el.clientWidth&&b.right<=c.right+1&&b.left>=c.left-1,height:b.height}});
+   expect(metrics.lines).toBe(1);expect(metrics.fits).toBeTruthy();expect(metrics.height).toBeGreaterThanOrEqual(40);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  await page.locator('[data-ack-event=demo-1]').click();await expect(page.locator('.aster-shell')).toHaveAttribute('data-umds-unread','1');
+  if(width===390)await page.screenshot({path:info.outputPath('mobile-event-action.png')});
+ });
+}
