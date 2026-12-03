@@ -1,0 +1,32 @@
+name: Foundation browser checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare pinned UMDS
+        run: |
+          git clone https://github.com/eznzz/UMDS-kit.git upstream/umds
+          sha=$(node -p "require('./upstream/umds.lock.json').commit")
+          git -C upstream/umds checkout --detach "$sha"
+          test "$(git -C upstream/umds rev-parse HEAD)" = "$sha"
+      - name: Install browser test runner
+        run: |
+          npm install --no-save --package-lock=false @playwright/test@1.51.1
+          npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundation-evidence
+          path: test-results/
