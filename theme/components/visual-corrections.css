@@ -1,0 +1,11 @@
+/* Owner-approved Asterisis visual corrections; canonical UMDS remains pinned. */
+.umds-catalog-shell .umds-catalog-dashboard-link{display:inline-flex;align-items:center;gap:var(--umds-space-2)}
+/* Remove decorative outer outline in active Liquid only; preserve focus, table boundaries and elevation. */
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-panel.umds-notification-center-popup:not([data-umds-glass-surface=solid]){
+ border:0;
+ box-shadow:var(--umds-shadow-popover);
+}
+body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] .umds-shell-compact .content .umds-notification-center:not([data-umds-glass-surface=solid]){
+ border:0;
+ box-shadow:none;
+}

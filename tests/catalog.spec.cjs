@@ -23,3 +23,29 @@ test('catalog shares appearance preferences and mobile shell',async({page},info)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  await page.screenshot({path:info.outputPath('catalog-mobile-liquid.png')});
 });
+
+test('Dashboard icon spacing and Liquid notification outline',async({page},info)=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto('/components/');
+ const link=page.locator('.umds-catalog-dashboard-link');
+ await expect(link).toHaveCSS('column-gap','8px');
+ const icon=await link.locator('i').boundingBox(),label=await link.locator('span').boundingBox();
+ expect(label.x-(icon.x+icon.width)).toBeGreaterThanOrEqual(7);
+ await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();
+ await page.locator('input[name=umds-theme-choice][value=light]').check();
+ await page.locator('label.umds-switch .umds-track').click();
+ await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
+ await page.keyboard.press('Escape');await page.keyboard.press('Escape');
+ await page.locator('#notification-demo .umds-notification-trigger').click();
+ await expect(page.locator('#notification-panel')).toBeVisible();
+ await expect(page.locator('#notification-panel')).toHaveCSS('border-top-width','0px');
+ await expect(page.locator('#notification-panel')).toHaveCSS('border-right-width','0px');
+ await page.goto('/preview/');await page.locator('.umds-desktop-notifications').click();
+ await expect(page.locator('#umdsNotificationPopup')).toBeVisible();
+ await expect(page.locator('#umdsNotificationPopup')).toHaveCSS('border-top-width','0px');
+ await expect(page.locator('#notifications')).toHaveCSS('border-top-width','0px');
+ await page.screenshot({path:info.outputPath('notification-liquid-borderless.png')});
+ await page.keyboard.press('Escape');await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();
+ await page.locator('label.umds-switch .umds-track').click();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','solid');
+ await page.keyboard.press('Escape');await page.keyboard.press('Escape');await page.locator('.umds-desktop-notifications').click();
+ await expect(page.locator('#umdsNotificationPopup')).toHaveCSS('border-top-width','1px');
+});

@@ -26,6 +26,8 @@ html = html.replace('<span class="sidebar__logo-text">UMDS</span>', '<span class
 html = html.replace('<title>Components — Universal Monitoring Design System Kit</title>', '<title>Asterisis UI — Components</title>')
 html = html.replace('© 2026 UMDS · v1.2 RC', 'Asterisis UI · UMDS reference')
 html = html.replace('>Dashboard</a>', '>Asterisis Preview</a>')
+html = html.replace('aria-hidden="true"></i> Dashboard</a>', 'aria-hidden="true"></i><span>Dashboard</span></a>')
+html = html.replace('</head>', '<link rel="stylesheet" href="../theme/components/visual-corrections.css"></head>')
 target = root / "components/index.html"
 target.parent.mkdir(exist_ok=True)
 target.write_text(html)
