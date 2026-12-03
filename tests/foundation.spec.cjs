@@ -32,10 +32,17 @@ test('mobile drawer keyboard and focus',async({page},info)=>{
 test('appearance, wallpapers and persisted preferences',async({page},info)=>{
  await page.setViewportSize({width:1440,height:900});await page.goto('/preview/');await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();
  await page.locator('input[name=umds-theme-choice][value=light]').check();
- await page.locator('#umdsGlass').check();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
+ const glass=page.locator('#umdsGlass');
+ await page.locator('label.umds-switch').filter({has:glass}).locator('.umds-track').click();
+ await expect(glass).toBeChecked();
+ await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
+ await glass.focus();await expect(glass).toBeFocused();await page.keyboard.press('Space');
+ await expect(glass).not.toBeChecked();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','solid');
+ await page.keyboard.press('Space');await expect(glass).toBeChecked();
+ await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
  await page.locator('#umdsWallpaperNext').click();await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','aurora');
  await page.locator('#umdsWallpaperNext').click();await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','pietra');
  await page.locator('input[name=umds-type-choice][value=large]').check();
- await page.reload();await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','pietra');await expect(page.locator('body')).toHaveAttribute('data-umds-typography','large');
+ await page.reload();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','pietra');await expect(page.locator('body')).toHaveAttribute('data-umds-typography','large');
  await page.screenshot({path:info.outputPath('desktop-liquid.png'),fullPage:true});
 });
