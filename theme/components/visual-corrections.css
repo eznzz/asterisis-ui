@@ -1,27 +1,22 @@
 /* Owner-approved Asterisis visual corrections; canonical UMDS remains pinned. */
 .umds-catalog-shell .umds-catalog-dashboard-link{display:inline-flex;align-items:center;gap:var(--umds-space-2)}
-/* Remove decorative outer outline in active Liquid only; preserve focus, table boundaries and elevation. */
-body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-panel.umds-notification-center-popup:not([data-umds-glass-surface=solid]){
- border:0;
- box-shadow:var(--umds-shadow-popover);
+/* Scoped material override: neutralize the upstream rim variables on notification
+   surfaces themselves. Explicit priority is intentional: upstream :is() selectors
+   borrow specificity from unrelated controls and the global actions menu uses an ID.
+   Do not alter focus outlines, semantic table borders, or the Solid fallback. */
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-notification-trigger,.umds-mobile-notifications,.umds-desktop-notifications,.umds-notification-panel,.umds-notification-context,.umds-notification-center):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){
+ --umds-glass-rim:none;
+ --umds-liquid-rim:none;
+ border-color:transparent !important;
+ box-shadow:none !important;
 }
-body[data-umds-appearance=liquid][data-liquid-capable=true][data-umds-layout=unified] .umds-shell-compact .content .umds-notification-center:not([data-umds-glass-surface=solid]){
- border:0;
- box-shadow:none;
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-notification-panel,.umds-notification-context):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){
+ box-shadow:var(--umds-shadow-popover) !important;
 }
-
-/* Notification-specific decorative outlines: trigger, popup and nested actions.
-   Keep keyboard focus outlines intact and preserve the Solid fallback. */
-body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-trigger:not([data-umds-glass-surface=solid]):not([data-umds-glass-surface=solid] *){
- border-color:transparent;
- box-shadow:none;
+body[data-umds-appearance=liquid][data-liquid-capable=true] :is(.umds-notification-panel.umds-notification-center-popup,.umds-notification-center):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){
+ border-width:0 !important;
 }
-body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-notification-panel .umds-notification-context:not([data-umds-glass-surface=solid]){
- border-color:transparent;
- box-shadow:var(--umds-shadow-popover);
-}
-body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-catalog-shell #notification-center,
-body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-catalog-shell #notification-center > .panel{
- border-color:transparent;
- box-shadow:none;
+body[data-umds-appearance=liquid][data-liquid-capable=true] .umds-catalog-shell :is(#notification-center,#notification-center > .panel):not([data-umds-glass-surface=solid],[data-umds-glass-surface=solid] *){
+ border-color:transparent !important;
+ box-shadow:none !important;
 }

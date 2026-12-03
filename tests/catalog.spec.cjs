@@ -68,8 +68,9 @@ for(const theme of ['light','dark']){
   const desktop=page.locator('.umds-desktop-notifications');await noRim(desktop);await desktop.click();await noRim(page.locator('#umdsNotificationPopup'));
   await page.locator('#umdsPopupMore').click();await noRim(page.locator('#umdsPopupActions'));
   await page.screenshot({path:info.outputPath('notification-liquid-'+theme+'.png')});
-  await page.goto('/components/');const catalog=page.locator('#notification-demo .umds-notification-trigger');await noRim(catalog);await catalog.click();await noRim(page.locator('#notification-panel'));
+  await page.goto('/components/');const catalog=page.locator('#notification-demo .umds-notification-trigger');await noRim(page.locator('#notification-center'));await noRim(page.locator('#notification-center > .panel'));await noRim(catalog);await catalog.click();await noRim(page.locator('#notification-panel'));
   await page.locator('#notification-panel [data-notification-more]').click();await noRim(page.locator('#notification-actions'));
-  await page.goto('/preview/');await page.setViewportSize({width:390,height:844});const mobile=page.locator('.umds-mobile-notifications');await noRim(mobile);await mobile.click();await noRim(page.locator('#umdsNotificationPopup'));
+  await page.goto('/preview/');await page.setViewportSize({width:390,height:844});const mobile=page.locator('.umds-mobile-notifications');await noRim(mobile);await mobile.click();await noRim(page.locator('#umdsNotificationPopup'));await page.locator('#umdsPopupMore').click();await noRim(page.locator('#umdsPopupActions'));
+  await page.screenshot({path:info.outputPath('notification-mobile-liquid-'+theme+'.png')});
  });
 }
