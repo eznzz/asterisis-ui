@@ -10,3 +10,6 @@ Run #5 (47094252058, c1d2854): 13/14 passed; appearance scenario timed out becau
 
 ## ASTERISIS-01.5 — Liquid content surface correction
 Run #6 (47096978087, c978f18) completed successfully. Owner accepts Sidebar/Content/Footer placement; appearance now closer, but Liquid content substrate missing. Root cause: canonical composition.js was not loaded; it inserts .umds-liquid-sheet and owns capability detection. Load original pinned script and stage it in Pages; remove duplicate product capability listener. Add regression for sheet presence, hidden Solid state, painted full-size Liquid surface and persistence. Preserve accepted geometry. New CI/Pages and owner visual confirmation pending. No VDMS or UMDS writes.
+
+## ASTERISIS-01.6 — Global Notification Center
+Previous Liquid fix CI/Pages run #7 (47098146228) success; owner reports appearance close to reference, requests missing Notification Center. Added canonical desktop/mobile triggers, popup and full center using pinned interaction.js, product-only synthetic event host, independent attention/seen/acknowledgement, module badges, source rows, filters and mark all. Added two browser scenarios and stage canonical JS in Pages. No backend, real data or external repository writes. New CI/deployment and visual review pending; ASTERISIS-02 remains gated on acceptance.

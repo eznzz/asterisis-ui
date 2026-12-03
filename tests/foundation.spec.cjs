@@ -50,3 +50,25 @@ test('appearance, wallpapers and persisted preferences',async({page},info)=>{
  await page.reload();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','pietra');await expect(page.locator('body')).toHaveAttribute('data-umds-typography','large');
  await expect(sheet).toBeVisible();await page.screenshot({path:info.outputPath('desktop-liquid.png'),fullPage:true});
 });
+
+test('notification popup, attention and seen independence',async({page},info)=>{
+ await page.setViewportSize({width:1440,height:900});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/preview/');
+ const bell=page.locator('.umds-desktop-notifications'),panel=page.locator('#umdsNotificationPopup');
+ await expect(bell).toBeVisible();await expect(bell).toHaveAccessibleName(/2/);await bell.click();await expect(panel).toBeVisible();
+ await page.locator('#umdsPopupMore').click();await expect(page.locator('#umdsPopupActions')).toBeVisible();
+ await page.keyboard.press('Escape');await expect(page.locator('#umdsPopupActions')).toBeHidden();await expect(panel).toBeVisible();
+ await page.screenshot({path:info.outputPath('notification-desktop.png')});
+ await page.keyboard.press('Escape');await expect(panel).toBeHidden();await expect(bell).toBeFocused();
+ await bell.click();await page.locator('#umdsRecentEvents [data-open-event=demo-1]').click();await expect(panel).toBeHidden();
+ await expect(page.locator('.aster-shell')).toHaveAttribute('data-umds-unread','2');await expect(page.locator('#demo-1')).toHaveAttribute('data-umds-unseen','false');
+ await page.locator('[data-ack-event=demo-1]').click();await expect(page.locator('.aster-shell')).toHaveAttribute('data-umds-unread','1');
+ await bell.click();await page.locator('#umdsPopupMore').click();await page.locator('#umdsSeenAll').click();
+ await expect(page.locator('.aster-shell')).toHaveAttribute('data-umds-unread','1');await expect(page.locator('.sidebar [data-count-kind=activity]:visible')).toHaveCount(0);
+ await page.locator('#umdsAllNotifications').click();await expect(panel).toBeHidden();await page.locator('#umdsEventModule').selectOption('layout');await expect(page.locator('#umdsAttentionEvents [data-umds-event]')).toHaveCount(1);expect(errors).toEqual([]);
+});
+test('mobile notification popup and drawer coordination',async({page},info)=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/preview/');const bell=page.locator('.umds-mobile-notifications'),panel=page.locator('#umdsNotificationPopup');
+ await expect(bell).toBeVisible();await page.locator('#umdsMobileBurger').click();await bell.click();await expect(page.locator('#umdsMobileBurger')).toHaveAttribute('aria-expanded','false');await expect(panel).toBeVisible();
+ const box=await panel.boundingBox();expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(391);await page.screenshot({path:info.outputPath('notification-mobile.png')});
+ await page.keyboard.press('Escape');await expect(panel).toBeHidden();await expect(bell).toBeFocused();
+});
