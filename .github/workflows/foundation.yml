@@ -38,6 +38,7 @@ jobs:
           cp upstream/umds/tokens/tokens.css _site/upstream/umds/tokens/
           cp upstream/umds/assets/fonts/{InterVariable.woff2,UMDS-Text-Candidate.woff2,OFL-Inter.txt} _site/upstream/umds/assets/fonts/
           cp upstream/umds/style.css upstream/umds/script.js _site/upstream/umds/
+          cp upstream/umds/components/composition.js _site/upstream/umds/components/
           cp upstream/umds/components/{conformity.css,patterns.css,charts.css,essentials.css,basic.css,interaction.css,notification-center.css,dashboard.css,badge.css,compact-shell.css,forms.css,responsive.css,select.css,liquid-motion.css,desktop-rail.css} _site/upstream/umds/components/
           cp upstream/umds/assets/icons/{fontawesome-6.5.2.css,fa-solid-900.woff2,umds-icons-47-v2.woff2,LICENSE-Font-Awesome.txt} _site/upstream/umds/assets/icons/
           cp upstream/umds/assets/glass/*.svg _site/upstream/umds/assets/glass/

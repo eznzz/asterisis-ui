@@ -32,17 +32,21 @@ test('mobile drawer keyboard and focus',async({page},info)=>{
 test('appearance, wallpapers and persisted preferences',async({page},info)=>{
  await page.setViewportSize({width:1440,height:900});await page.goto('/preview/');await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();
  await page.locator('input[name=umds-theme-choice][value=light]').check();
+ const sheet=page.locator('.content > .umds-liquid-sheet');
+ await expect(sheet).toHaveCount(1);await expect(sheet).toBeHidden();
  const glass=page.locator('#umdsGlass');
  await page.locator('label.umds-switch').filter({has:glass}).locator('.umds-track').click();
  await expect(glass).toBeChecked();
  await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
+ await expect(sheet).toBeVisible();await expect(sheet).toHaveCSS('position','absolute');
+ expect(await sheet.evaluate(el=>{const s=getComputedStyle(el),a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return s.backgroundColor!=='rgba(0, 0, 0, 0)'&&s.backgroundImage!=='none'&&Math.abs(a.width-b.width)<1&&Math.abs(a.height-b.height)<1})).toBeTruthy();
  await glass.focus();await expect(glass).toBeFocused();await page.keyboard.press('Space');
- await expect(glass).not.toBeChecked();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','solid');
+ await expect(glass).not.toBeChecked();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','solid');await expect(sheet).toBeHidden();
  await page.keyboard.press('Space');await expect(glass).toBeChecked();
  await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');
  await page.locator('#umdsWallpaperNext').click();await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','aurora');
  await page.locator('#umdsWallpaperNext').click();await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','pietra');
  await page.locator('input[name=umds-type-choice][value=large]').check();
  await page.reload();await expect(page.locator('body')).toHaveAttribute('data-umds-appearance','liquid');await expect(page.locator('body')).toHaveAttribute('data-umds-wallpaper','pietra');await expect(page.locator('body')).toHaveAttribute('data-umds-typography','large');
- await page.screenshot({path:info.outputPath('desktop-liquid.png'),fullPage:true});
+ await expect(sheet).toBeVisible();await page.screenshot({path:info.outputPath('desktop-liquid.png'),fullPage:true});
 });

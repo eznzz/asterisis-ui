@@ -7,3 +7,6 @@ Previous Pages deployment run 47091949394 initially failed 404, then rerun deplo
 
 ## ASTERISIS-01.4.1 — Appearance Validation Fix
 Run #5 (47094252058, c1d2854): 13/14 passed; appearance scenario timed out because the canonical .umds-track intercepted pointer events targeting #umdsGlass. Pages deployment correctly skipped. Test now clicks the visible track, asserts checked and appearance states, exercises Space on the focused native switch in both directions, and verifies Liquid persistence after reload. Wallpaper and typography assertions retained. No forced clicks or product/UMDS CSS changes. New CI and Pages verification pending; visual acceptance remains open. No writes outside asterisis-ui.
+
+## ASTERISIS-01.5 — Liquid content surface correction
+Run #6 (47096978087, c978f18) completed successfully. Owner accepts Sidebar/Content/Footer placement; appearance now closer, but Liquid content substrate missing. Root cause: canonical composition.js was not loaded; it inserts .umds-liquid-sheet and owns capability detection. Load original pinned script and stage it in Pages; remove duplicate product capability listener. Add regression for sheet presence, hidden Solid state, painted full-size Liquid surface and persistence. Preserve accepted geometry. New CI/Pages and owner visual confirmation pending. No VDMS or UMDS writes.
