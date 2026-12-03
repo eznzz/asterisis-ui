@@ -30,3 +30,36 @@ jobs:
         with:
           name: foundation-evidence
           path: test-results/
+      - name: Stage public preview
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir -p _site/upstream/umds/tokens _site/upstream/umds/assets/fonts
+          cp -R preview theme _site/
+          cp upstream/umds/tokens/tokens.css _site/upstream/umds/tokens/
+          cp upstream/umds/assets/fonts/{InterVariable.woff2,UMDS-Text-Candidate.woff2,OFL-Inter.txt} _site/upstream/umds/assets/fonts/
+          cp LICENSE _site/
+          cp pages/index.html _site/index.html
+          printf '%s\n' "$GITHUB_SHA" > _site/revision.txt
+          touch _site/.nojekyll
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: shell
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy tested preview
+        id: deployment
+        uses: actions/deploy-pages@v4
