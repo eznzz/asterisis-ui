@@ -20,6 +20,8 @@ jobs:
           sha=$(node -p "require('./upstream/umds.lock.json').commit")
           git -C upstream/umds checkout --detach "$sha"
           test "$(git -C upstream/umds rev-parse HEAD)" = "$sha"
+      - name: Generate pinned component catalog
+        run: python3 scripts/build_catalog.py
       - name: Install browser test runner
         run: |
           npm install --no-save --package-lock=false @playwright/test@1.51.1
@@ -34,12 +36,13 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           mkdir -p _site/upstream/umds/tokens _site/upstream/umds/assets/fonts _site/upstream/umds/assets/icons _site/upstream/umds/assets/glass _site/upstream/umds/components
-          cp -R preview theme _site/
+          cp -R preview theme components _site/
           cp upstream/umds/tokens/tokens.css _site/upstream/umds/tokens/
           cp upstream/umds/assets/fonts/{InterVariable.woff2,UMDS-Text-Candidate.woff2,OFL-Inter.txt} _site/upstream/umds/assets/fonts/
           cp upstream/umds/style.css upstream/umds/script.js _site/upstream/umds/
-          cp upstream/umds/components/{composition.js,interaction.js} _site/upstream/umds/components/
-          cp upstream/umds/components/{conformity.css,patterns.css,charts.css,essentials.css,basic.css,interaction.css,notification-center.css,dashboard.css,badge.css,compact-shell.css,forms.css,responsive.css,select.css,liquid-motion.css,desktop-rail.css} _site/upstream/umds/components/
+          cp upstream/umds/components/*.css upstream/umds/components/*.js _site/upstream/umds/components/
+          mkdir -p _site/upstream/umds/docs
+          cp upstream/umds/docs/{typography.md,DESIGN_SYSTEM_CONSTITUTION.md} _site/upstream/umds/docs/
           cp upstream/umds/assets/icons/{fontawesome-6.5.2.css,fa-solid-900.woff2,umds-icons-47-v2.woff2,LICENSE-Font-Awesome.txt} _site/upstream/umds/assets/icons/
           cp upstream/umds/assets/glass/*.svg _site/upstream/umds/assets/glass/
           cp LICENSE _site/

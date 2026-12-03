@@ -2,3 +2,6 @@ upstream/umds/
 node_modules/
 test-results/
 playwright-report/
+
+/components/index.html
+/_site/

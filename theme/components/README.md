@@ -1,2 +1,2 @@
 # Components
-Reuse canonical UMDS primitives; additions require a documented mapping and acceptance. No components implemented in this checkpoint.
+Canonical catalog: generated at /components/ by scripts/build_catalog.py from pinned UMDS checkout. Registry lists all 33 canonical sections and source CSS/JS. The live component register documents tokens and source mapping; product-specific wrappers belong here only after mapping and acceptance. Demo scripts are for technical preview, never product runtime. No duplicate component family.

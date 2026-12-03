@@ -1,0 +1,219 @@
+{
+  "upstream": {
+    "repository": "eznzz/UMDS-kit",
+    "commit": "068f9d21f3e0346ec831be66931f8998220a2e44"
+  },
+  "sections": [
+    {
+      "id": "typography",
+      "anchor": "/components/#typography",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "foundations",
+      "anchor": "/components/#foundations",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "buttons",
+      "anchor": "/components/#buttons",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "checkboxes",
+      "anchor": "/components/#checkboxes",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "inputs",
+      "anchor": "/components/#inputs",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "selects",
+      "anchor": "/components/#selects",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "data-table",
+      "anchor": "/components/#data-table",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "tabs",
+      "anchor": "/components/#tabs",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "modal",
+      "anchor": "/components/#modal",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "side-sheet",
+      "anchor": "/components/#side-sheet",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "toast",
+      "anchor": "/components/#toast",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "essentials",
+      "anchor": "/components/#essentials",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "charts",
+      "anchor": "/components/#charts",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "sparkline",
+      "anchor": "/components/#sparkline",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "breadcrumbs",
+      "anchor": "/components/#breadcrumbs",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "textarea",
+      "anchor": "/components/#textarea",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "chips",
+      "anchor": "/components/#chips",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "progress",
+      "anchor": "/components/#progress",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "pagination",
+      "anchor": "/components/#pagination",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "dropdown-menu",
+      "anchor": "/components/#dropdown-menu",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "autocomplete",
+      "anchor": "/components/#autocomplete",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "multiselect",
+      "anchor": "/components/#multiselect",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "accordion",
+      "anchor": "/components/#accordion",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "stepper",
+      "anchor": "/components/#stepper",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "tree-view",
+      "anchor": "/components/#tree-view",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "file-upload",
+      "anchor": "/components/#file-upload",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "file-preview",
+      "anchor": "/components/#file-preview",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "notification-center",
+      "anchor": "/components/#notification-center",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "context-menu",
+      "anchor": "/components/#context-menu",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "error-page",
+      "anchor": "/components/#error-page",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "patterns",
+      "anchor": "/components/#patterns",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "component-register",
+      "anchor": "/components/#component-register",
+      "status": "canonical-reference"
+    },
+    {
+      "id": "guidelines",
+      "anchor": "/components/#guidelines",
+      "status": "canonical-reference"
+    }
+  ],
+  "assets": [
+    "../assets/icons/fontawesome-6.5.2.css?v=subset47-2",
+    "../tokens/tokens.css?v=inter-subset1",
+    "conformity.css?v=final-layout3",
+    "../style.css?v=perf1",
+    "catalog.css?v=final-layout3",
+    "essentials.css?v=flow1",
+    "charts.css?v=palette9",
+    "basic.css?v=perf1",
+    "advanced.css?v=reference7",
+    "structural.css?v=0.7.2",
+    "files.css?v=1.0.0-rc2",
+    "interaction.css?v=reference7",
+    "system.css?v=1.0.0-rc2",
+    "patterns.css?v=final-checkbox1",
+    "badge.css?v=reference7",
+    "notification-center.css?v=finalprep1",
+    "forms.css?v=final-checkbox1",
+    "compact-shell.css?v=active-state1",
+    "responsive.css?v=clean1",
+    "select.css?v=56",
+    "side-sheet.css?v=3",
+    "liquid-motion.css?v=mobile-controls3",
+    "desktop-rail.css?v=stable-track1",
+    "basic.js?v=clean1",
+    "catalog.js?v=final-checkbox1",
+    "essentials.js?v=0.6.4",
+    "charts.js?v=perf1",
+    "basic-demo.js?v=0.7.0",
+    "advanced.js?v=clean1",
+    "advanced-demo.js?v=reference7",
+    "structural.js?v=clean1",
+    "structural-demo.js?v=1.1-rc3",
+    "files.js?v=clean1",
+    "files-demo.js?v=0.8.0",
+    "interaction.js?v=clean1",
+    "interaction-demo.js?v=48",
+    "system-demo.js?v=0.8.2",
+    "patterns.js?v=clean1",
+    "patterns-demo.js?v=1.1-rc3",
+    "side-sheet.js?v=3",
+    "side-sheet-demo.js?v=5",
+    "composition.js?v=flow1",
+    "../script.js?v=mobile-scroll1"
+  ],
+  "notes": "Canonical specimen generated from pinned source; product compositions and adapters are separate."
+}
