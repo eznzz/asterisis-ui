@@ -1,0 +1,6 @@
+@import url("../upstream/umds/tokens/tokens.css");
+@import url("foundations/base.css");
+@import url("modules/app-shell/shell.css");
+@import url("sections/menu/menu.css");
+@import url("sections/content/content.css");
+@import url("sections/footer/footer.css");

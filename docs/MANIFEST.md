@@ -1,0 +1,3 @@
+# Asterisis manifesto
+
+UMDS Constitution and Continuous Workspace are authoritative for visual and interaction rules. Asterisis is a product composition layer, not a competing design system. VDMS owns business behavior, access, validation and persistence. Redesign preserves functional parity; later UX evolution is explicitly separate. Menu, content and footer are global sections; no global topbar. Use Inter, canonical semantic tokens, Light/Dark, Solid/Liquid, accessible native controls and RU/EN. No independent palette, global packing or hardcoded business data. Use canonical Side Sheet lifecycle, Data Grid and width policy. Only synthetic public examples. Source: https://github.com/eznzz/UMDS-kit/tree/068f9d21f3e0346ec831be66931f8998220a2e44 (RC, not stable).
