@@ -11,3 +11,6 @@ No changes to external repositories at any stage.
 
 - ASTERISIS-05: prepare an integration archive from the approved concept, with reusable implementation code, pinned dependencies, compatibility manifest, integration and rollback instructions, and parity test plan. Keep private materials outside the public repository.
 - ASTERISIS-06: integration and acceptance in a separately authorized VDMS branch, build verification, functional parity, permissions and capability verification, accessibility and rollback checks. This is a future gate, not authorization to modify external repositories. Existing read-only restrictions remain in force until explicitly changed by the owner. No deployment is authorized.
+
+## Performance gates
+See [Performance acceptance](PERFORMANCE_ACCEPTANCE.md). Baseline scroll profiling at the beginning of 03 before broad page implementation; regression profiling before concept acceptance; repeat on the integrated build in 06. Static review and proposed budgets do not constitute a measured pass.
