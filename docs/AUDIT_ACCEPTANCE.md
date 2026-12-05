@@ -31,3 +31,7 @@ A second pinned static pass strengthened P01–P29 evidence across client/API, t
 
 ## Owner acceptance of next static-review sequence — 2026-12-06
 Owner accepted all proposed next steps: disposition P18/P20/P23/P25/P27/P29, finish selector/test dependency verification, then continue Operator O01–O15. This acceptance authorizes the documentation/static-review sequence only. It does not authorize VDMS writes, implementation, tests, deployment or any change to S04. The six Platform issues are now explicit parity/acceptance requirements, not fixed source defects. Operator O01–O15 has a first static pass, not final acceptance. Preserve 79 IDs and 171 scenario groups, all NOT RUN. ASTERISIS-02.8 remains OPEN; ASTERISIS-03 remains BLOCKED until mandatory contract and evidence closure and explicit final acceptance.
+
+
+## Operator O15 scope clarification — 2026-12-06
+The first Operator server/SQL pass narrows O15: final deletion authorization applies only to a limited eligible in-progress provisioning state, not arbitrary active-company deletion. A successful UI response is authorization, not physical deletion; backup, verification, drop and release are later stages, and the automatic executor is optional/deployment-dependent. This is a source-derived scope correction, not runtime proof or final acceptance. S04 and all NOT RUN scenarios remain unchanged.

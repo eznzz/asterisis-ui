@@ -26,7 +26,7 @@ Fifteen approved working surfaces: sign-in; local shell/session; overview; compa
 | O12 | Settings | Informational server/session/certificate observations; no writable settings. |
 | O13 | Enable deletion protection | Independent one-shot protected operation with exact typed confirmation and fresh local password proof. No ordinary UI unlock/clear. |
 | O14 | Register deletion request | Separate intent-only action. A successful request does not delete company or database. |
-| O15 | Authorize deletion execution | Separate final destructive authorization. An accepted response is not physical deletion; backup verification, physical drop and release are subsequent operations. |
+| O15 | Authorize deletion execution | Only for an eligible in-progress provisioning window, not general deletion of an already active company. An accepted response is not physical deletion; backup verification, physical drop and release are subsequent operations. |
 
 ## Cross-cutting server boundaries
 
@@ -34,7 +34,7 @@ Fifteen approved working surfaces: sign-in; local shell/session; overview; compa
 - Read-only diagnostics use a separate restricted identity; privileged deletion operations use a distinct optional write identity.
 - Overview sub-projections are bounded and can degrade independently. Missing optional data is not zero or success.
 - Protection, deletion request and final execution remain separate operations with independent checks.
-- Physical deletion requires a later protected backup/verification and execution sequence; release is a separate later result.
+- Physical deletion requires a later protected backup/verification and execution sequence; release is a separate later result. Final authorization is restricted to a narrow provisioning-stage eligibility window. The physical executor is optional and depends on trusted coordinator configuration; an authorization receipt alone does not prove that the worker is running or that deletion completed.
 - Candidate migration grants and source registration do not establish installed database permissions or deployed capability.
 
 ## Evidence limitations and next work
