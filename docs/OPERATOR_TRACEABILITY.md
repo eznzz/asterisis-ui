@@ -78,3 +78,35 @@ A direct comparison of the UI-facing capability projections with the authoritati
 The authoritative mutations recheck their conditions and reject ineligible writes; no bypass was identified. This is a read/write affordance parity defect, not evidence that the server accepts an unsafe operation. Because the client one-shot guard remains set after a conflict, false-positive availability can become a stuck recovery experience.
 
 **Acceptance requirement:** deterministic prerequisites shared by read and write predicates must have one source of truth or be kept in exact parity. Transient locks and worker installation state must be represented separately. Keep the final SQL checks even after the read projection is corrected. Add tests that construct each missing prerequisite and assert both the read flag and the write outcome.
+
+
+## Field, action and semantic selector inventory
+
+| ID | Visible fields / data | User actions | State and semantic hooks |
+|---|---|---|---|
+| O01 | Username; password | Show/Hide password; sign in; sign out | Required inputs, length caps, busy/checking state, labelled inputs and accessible toggle name; error alert |
+| O02 | Ten navigation sections; API/database status; last observation | Select tab; refresh now; sign out | Labelled navigation, current-page state, disabled refresh while busy, periodic read status |
+| O03 | PostgreSQL, registry, company and provisioning summary; lifecycle state and recorded prerequisites | No write action | Semantic status chip; UNKNOWN/UNASSIGNED/PROVISIONING/READY/FAILED/RECONCILE/INCONSISTENT/awaiting-first-admin states |
+| O04 | Company name, code, ID, status and revision | No profile edit; contains the separate deletion-protection panel | Read-only details; no edit control |
+| O05 | Database name/ID/existence/connection state/schema/maintenance/route; connection limit and counters | No write action | Null/unavailable values preserved; unlimited limit distinguished from numeric |
+| O06 | Request ID, status, stage, sequence, last transition, error code and stage timeline | No write action | Timeline derived from current stage; not independent receipt proof |
+| O07 | API/registry/TCP status; process uptime/runtime/goroutines/memory; cgroup CPU/memory; root filesystem | No write action | TCP reachable/unavailable/not measured; missing counters remain unavailable |
+| O08 | Deferred informational content | None | Explicitly deferred |
+| O09 | Backup inventory/company backup/restore-test statements | None | Not connected/not performed; no backup or restore action |
+| O10 | Build version, revision, binary digest, bootstrap/current release metadata and recorded schema | None | Verified/unavailable inventory; no update action |
+| O11 | Receipt event and timestamp; current provisioning status | No write action | Empty and unavailable are separate, but unavailable reason is currently over-attributed; request ID is not rendered |
+| O12 | Server ID, access/authentication label, certificate digest/expiry and observation time | None | Informational settings only |
+| O13 | Protection state and last change; company code and operator password in confirmation | Enable protection once | Typed company code, fresh password, one-shot submission; no ordinary unlock |
+| O14 | Deletion request ID/time and execution status; company code and operator password | Register intent once | Typed company code, fresh password, one-shot submission; request does not delete data |
+| O15 | Execution status; request/deletion IDs, event and revision; typed DELETE confirmation and operator password | Authorize narrow final execution once | Typed `DELETE CODE`, fresh password, one-shot submission; 202 is authorization, not physical completion |
+
+### Selector and accessibility crosswalk
+
+- Stable login IDs: `operator-user` and `operator-password`; both inputs have associated labels. Password visibility toggle has a changing accessible name.
+- Navigation has an accessible label and marks the active item with current-page semantics.
+- Error alerts use alert semantics; login checking and deletion result use status semantics; last observation is within an aria-live footer.
+- Shared shell, button, card, details, alert and status classes and Operator-specific classes have matching stylesheet definitions in the inspected source.
+- No `data-testid` hooks or browser/component test selectors were found in the accessible Operator UI source. No browser/component test suite is present.
+- Static selector matching does not prove focus management on tab changes, keyboard flow, screen-reader output, responsive layout or visual parity.
+
+This crosswalk records current source behavior, not desired redesign behavior. O11 correlation, O13–O15 capability parity and safe reconciliation remain open. No code or test changes.
