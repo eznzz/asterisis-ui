@@ -1,6 +1,6 @@
 # Operator O01–O15 — sanitized first static pass
 
-Status: **FIRST STATIC PASS / STRICT GATE OPEN / NOT ACCEPTED**. Date: 2026-12-06.
+Status: **SECOND STATIC PASS / STRICT GATE OPEN / NOT ACCEPTED**. Date: 2026-12-06.
 
 This is a sanitized public summary of the first source-review pass. It contains no internal routes, private schemas, credentials, source excerpts or real data. VDMS remains read-only. No tests, builds, live requests, migrations or deployment were run.
 
@@ -42,3 +42,27 @@ Fifteen approved working surfaces: sign-in; local shell/session; overview; compa
 Selected client, server, SQL migration and test-declaration sources were reviewed. Existing Go test declarations and the existing readiness helper test were not executed. The accessible web tree contains no Platform browser/component test suite. Exact per-unit field/action/dynamic-selector coverage, complete route-to-service-to-SQL/grant lineage, installed ACLs, deployment configuration, cookie/TLS behavior and actual destructive-operation outcomes remain unverified.
 
 All 79 working IDs and 171 scenario groups remain unchanged and NOT RUN. S04 remains strict. ASTERISIS-02.8 is OPEN; ASTERISIS-03 is BLOCKED. Next: route-by-route Operator service/SQL/grant lineage and exact field/action/selector crosswalk.
+
+
+## Second static pass — route/service/SQL traceability
+**Status: SECOND STATIC PASS / STRICT GATE OPEN / NOT ACCEPTED.** The pinned review mapped all 15 units through their observable UI, API/HTTP boundary, runtime callback and database projection/operation. It remains source evidence only: no tests, builds, live requests, SQL execution, migrations or deployment.
+
+### New findings
+
+- **O15 — executor capability is not part of the advertised readiness gate.** The read projection checks the scoped writer and backup destination, while automatic execution is separately optional and starts only when its protected coordinator material is present. In manual-mode installations the UI can still offer final authorization and receive an accepted authorization response. Do not equate that response with a running worker or physical completion. Require an explicit executor-capability state or label the path as manual authorization with a controlled runbook.
+- **O13–O15 — one-shot UI reconciliation has no explicit completion control.** The component sets a local one-shot guard before sending and retains it after every non-success response. A later refresh with the same component identity does not reset that guard. This correctly prevents blind replay after uncertainty but can leave a safely rejected or unresolved action unavailable until the component is remounted. Define a status-specific, authoritative reconciliation flow; never auto-replay an uncertain write.
+- **O11 — unavailable history is over-attributed.** The server collapses every history-read error into a null projection, while the UI explains null specifically as missing schema19. The history view also omits the request ID that the source projection supplies. Keep missing schema, read failure and known-empty distinct where evidence permits; show correlation IDs.
+- **O14/O15 — HTTP contract test gap.** The accessible HTTP test suite exercises protection enable/denial/unlock absence (O13), but no dedicated handler tests for deletion-request or final-execution routes were found. Add exact payload, duplicate/unknown field, origin, re-authentication, conflict, unavailable, accepted-response and uncertain-outcome tests.
+- **O02 — duplicate authenticated overview read.** Session restoration fetches the complete overview, discards it, then Dashboard immediately fetches it again. Consider reusing the first snapshot or adding a lightweight session check.
+- **O06 — stage timeline wording.** Prior stages are inferred from the current stage index and should not be presented as independent durable receipts. Keep the explicit distinction from the separate receipt projection.
+
+### Confirmed source-level observations
+
+- O01 session design uses a separate bounded process-local session store; tokens are stored as digests, with a secure HttpOnly SameSite cookie and fresh password proof for destructive operations.
+- O03/O05/O07 are bounded read-only projections: assigned registry/company database diagnostics, process/cgroup measurements and fixed-target TCP observations. TCP reachability is not application health.
+- O08/O09/O10/O12 remain deferred or informational; no licensing, backup/restore, update or settings mutation is exposed by these pages.
+- O13/O14/O15 are distinct: append-only protection, intent-only request, then narrow final authorization. The final SQL eligibility predicate covers a limited in-progress provisioning window, not arbitrary active-company deletion. Backup verification, physical drop and release remain later stages.
+- All literal and dynamic Operator/shared UI class hooks inspected have corresponding stylesheet definitions. This is not visual, responsive, keyboard or screen-reader acceptance.
+- The Operator web package contains a readiness helper test, not a component/browser suite. Existing Go test declarations were reviewed only; none were run.
+
+All 79 working IDs and 171 scenario groups remain unchanged and NOT RUN. S04 remains strict. Installed grants, deployment-specific executor availability, browser behavior and actual destructive outcomes remain unverified. ASTERISIS-02.8 remains OPEN; ASTERISIS-03 remains BLOCKED.

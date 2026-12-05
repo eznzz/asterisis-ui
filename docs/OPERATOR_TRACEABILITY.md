@@ -1,0 +1,65 @@
+# Operator O01–O15 — second static traceability pass
+
+Status: **SECOND STATIC PASS / STRICT GATE OPEN / NOT ACCEPTED**. Date: 2026-12-06.
+
+## Evidence boundary
+
+Review pin: VDMS `developerpiter/vdms` at `0561925a11c267ca79998bd8ea4aa6fc64cfa13c`. This is source-level evidence only. No tests, builds, live requests, SQL execution, migration, installed ACL inspection or deployment were performed. Public summary intentionally omits private endpoints, schema identifiers, credentials and source excerpts. Detailed owner evidence is maintained separately.
+
+## Unit traceability summary
+
+| ID | Client surface | Server/runtime boundary | Database/evidence boundary | Result |
+|---|---|---|---|---|
+| O01 | Local sign-in form | Dedicated session handler; bounded process-local session store; fresh password proof | Password verifier and in-memory token digests; no registry dependency for login | Source contract mapped; session tests declared, not run |
+| O02 | Ten-section shell, polling, refresh, sign-out | Authenticated overview endpoint; independent TLS/mux/session boundary | Snapshot composed from bounded read projections | Duplicate full overview request on session restore |
+| O03 | Overview and lifecycle badge | Read-only registry projection plus process inventory | Recorded company/database/provisioning fields and verified release metadata | Readiness helper has focused tests; unknown stage/status mapping still needs explicit fail-closed coverage |
+| O04 | Company identity/status/revision | Same authenticated overview projection | Bound company and database identity | Read-only; no profile mutation |
+| O05 | Database diagnostics | Separate diagnostics callback under read identity | Only control database and assigned company database; size gated by CONNECT privilege; nullable stats retained | Source boundary mapped; runtime grants not verified |
+| O06 | Provisioning details and stage timeline | Read-only projection; no page action | Current job stage/sequence plus a separate bounded receipt projection | Timeline derives prior stages from current stage; not independent stage receipts |
+| O07 | Services/process diagnostics | Local process monitor and fixed-target TCP probes | Private cgroup v2 and process-local runtime counters | TCP is not health; focused Go test declarations not run |
+| O08 | Licenses | Deferred page | No licensing operation | No action |
+| O09 | Backups | Deferred/informational page | No backup or restore API exposed to browser | Archive integrity is not restore verification |
+| O10 | Updates | Deferred/informational page | Startup image/release inventory only | No update execution |
+| O11 | Audit log | Optional history read callback | Bounded provisioning receipt projection, not a full security audit | Null conflates read errors/schema absence; request IDs omitted in UI |
+| O12 | Settings | Informational server/session/certificate display | Runtime inventory metadata | No writable settings |
+| O13 | Enable deletion protection | Authenticated POST, exact JSON, same-origin, fresh password, typed company code | Append-only protection operation under separate restricted writer; no ordinary unlock | HTTP test covers enable/denial/unlock absence; not run |
+| O14 | Register deletion request | Authenticated POST, same-origin, fresh password, typed company code | Intent-only operation with current binding/revision and blocked/disabled prerequisites | No dedicated HTTP handler test found |
+| O15 | Final deletion authorization | Authenticated POST, same-origin/TLS, fresh password, typed DELETE, unique IDs; returns accepted authorization | Narrow in-progress provisioning eligibility; backup, archive verification, drop and release are subsequent worker stages | Worker capability not included in UI readiness; no dedicated HTTP handler test found |
+
+## Cross-cutting findings
+
+### O15 executor capability
+
+The read projection marks final execution available when the restricted writer exists and the backup destination passes its check. The automatic physical executor is separately optional and starts only when protected coordinator material is installed. Manual-mode installations can therefore expose the authorization action without proving an automatic executor is running. The accepted response is an authorization receipt, not physical deletion. Resolve by explicitly reporting executor mode/capability or gating the automated action; do not silently grant a broader capability.
+
+### O13–O15 one-shot recovery
+
+The client sets a local one-shot guard before sending. Any non-accepted HTTP status or network failure follows the same generic catch path. The guard persists until the component remounts; an unchanged read-after-write snapshot does not provide an explicit re-arm. This is conservative against replay but does not complete the promised reconciliation UX. Design a status-specific flow: validation/auth/known conflict can be retried only after a fresh authoritative read; timeout/unknown commit remains blocked until server state resolves. Never retry a destructive write automatically.
+
+### O11 history semantics
+
+The server returns null for any history-read error. The client attributes null to the optional history schema specifically, which is not supported by the response contract. The source projection includes a request correlation ID, but the client renders only event and timestamp. Distinguish unsupported, unavailable and empty if the API can provide evidence; otherwise use a neutral unavailable message and expose the request ID.
+
+### O14/O15 test coverage
+
+The inspected HTTP test file exercises O13 only. No dedicated HTTP handler tests for O14 or O15 were found in the accessible HTTP API test set. The Operator web package has a readiness helper test and no component/browser tests. This is a coverage gap, not evidence that the operations fail. Required cases include exact and malformed payloads, duplicate/unknown fields, same-origin/TLS, session and fresh-password checks, conflict/unavailable/accepted outcomes, replay prevention and ambiguous commit reconciliation.
+
+### O02/O06 secondary accuracy items
+
+Session restoration fetches the full overview, then the Dashboard immediately fetches the same overview again. Reuse the initial snapshot or add a lightweight session probe. The provisioning timeline labels every prior stage "Recorded" based on the current stage index; explain that it is an inferred progression, not a separate durable receipt per stage.
+
+## Selector and test inventory
+
+All literal and dynamic class hooks inspected across Operator and shared shell/components resolve to definitions in the reviewed CSS. No missing class definition was identified. This does not establish visual parity, responsive correctness, focus order, keyboard behavior or screen-reader acceptance. The web build script includes readiness helper test, typecheck and bundling; no browser/component test command or suite was found in the accessible Operator tree. Test declarations were inspected but not executed.
+
+## Next acceptance work
+
+1. Add explicit automatic/manual executor capability to O15 and align action label/copy with actual execution mode.
+2. Define safe O13–O15 reconciliation states and explicit user recovery without automatic replay.
+3. Correct O11 unavailable-history semantics and show request correlation.
+4. Add O14/O15 HTTP handler tests and Operator component/browser tests.
+5. Cover unknown lifecycle stages and distinguish projection from receipts in O03/O06.
+6. Remove duplicate overview fetch on O02 session restore.
+7. Verify installed ACLs and deployment-specific runtime capability only in an authorized environment.
+
+All 79 working IDs and 171 scenario groups remain unchanged and NOT RUN. S04 remains strict. ASTERISIS-02.8 is OPEN; ASTERISIS-03 is BLOCKED. No implementation or deployment is authorized by this audit checkpoint.
