@@ -66,3 +66,13 @@ All 79 working IDs and 171 scenario groups remain unchanged and NOT RUN. S04 rem
 - The Operator web package contains a readiness helper test, not a component/browser suite. Existing Go test declarations were reviewed only; none were run.
 
 All 79 working IDs and 171 scenario groups remain unchanged and NOT RUN. S04 remains strict. Installed grants, deployment-specific executor availability, browser behavior and actual destructive outcomes remain unverified. ASTERISIS-02.8 remains OPEN; ASTERISIS-03 remains BLOCKED.
+
+
+### O13–O15 — read/write capability predicate parity
+A third targeted comparison of the read-side capability projections against the authoritative SQL write predicates identified deterministic false-positive action availability:
+
+- O13's displayed `can_enable` checks only writer availability and unlocked protection. The mutation also rejects active physical, continuation and migration-recovery windows.
+- O14's `can_request` projection checks unlocked/no prior request/disabled/blocked state. The request mutation additionally rejects active physical, continuation and migration-recovery windows.
+- O15's `can_execute` projection checks a broad allowed stage/status and several windows, but omits the exact sequence/schema branches and the first-admin-authority exclusion required by final authorization. It also does not establish that the optional physical coordinator is installed.
+
+The server-side mutation predicates remain authoritative; these projection gaps do not establish an authorization bypass. They can make the UI advertise an action that the server safely rejects, usually as conflict. Combined with the local one-shot guard, this can leave the action unavailable until remount/reload. Align deterministic read predicates with write prerequisites, report transient lock/worker capability separately, and add projection-versus-mutation parity tests. Do not remove any server-side guard.

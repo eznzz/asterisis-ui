@@ -63,3 +63,18 @@ All literal and dynamic class hooks inspected across Operator and shared shell/c
 7. Verify installed ACLs and deployment-specific runtime capability only in an authorized environment.
 
 All 79 working IDs and 171 scenario groups remain unchanged and NOT RUN. S04 remains strict. ASTERISIS-02.8 is OPEN; ASTERISIS-03 is BLOCKED. No implementation or deployment is authorized by this audit checkpoint.
+
+
+## Addendum — O13–O15 read/write capability predicate parity
+
+A direct comparison of the UI-facing capability projections with the authoritative SQL mutation predicates found deterministic gaps:
+
+| Unit | Read-side action flag | Additional write-side conditions not represented in the flag |
+|---|---|---|
+| O13 | Writer available and protection currently unlocked | No active physical, continuation or migration-recovery window |
+| O14 | Unlocked, no current request, database disabled and maintenance blocked | No active physical, continuation or migration-recovery window |
+| O15 | Requested, no authorization/claim, provisioning company/database state, broad stage/status and selected windows | Exact stage/report-sequence/schema-version pair; no first-admin authority; automatic executor availability is separately optional |
+
+The authoritative mutations recheck their conditions and reject ineligible writes; no bypass was identified. This is a read/write affordance parity defect, not evidence that the server accepts an unsafe operation. Because the client one-shot guard remains set after a conflict, false-positive availability can become a stuck recovery experience.
+
+**Acceptance requirement:** deterministic prerequisites shared by read and write predicates must have one source of truth or be kept in exact parity. Transient locks and worker installation state must be represented separately. Keep the final SQL checks even after the read projection is corrected. Add tests that construct each missing prerequisite and assert both the read flag and the write outcome.
