@@ -1,6 +1,6 @@
 # Operator O01–O15 — second static traceability pass
 
-Status: **SECOND STATIC PASS / STRICT GATE OPEN / NOT ACCEPTED**. Date: 2026-12-06.
+Status: **READ-ONLY REFERENCE / STATIC EVIDENCE / NOT A VISUAL-DESIGN BLOCKER** Date: 2026-12-06.
 
 ## Evidence boundary
 
@@ -110,3 +110,8 @@ The authoritative mutations recheck their conditions and reject ineligible write
 - Static selector matching does not prove focus management on tab changes, keyboard flow, screen-reader output, responsive layout or visual parity.
 
 This crosswalk records current source behavior, not desired redesign behavior. O11 correlation, O13–O15 capability parity and safe reconciliation remain open. No code or test changes.
+
+
+## Use during visual redesign
+
+This traceability document is a selective technical reference. It is not a prerequisite to finish every backend/SQL/test item before creating a visual concept. For a given screen, consult only its relevant row and findings; keep visible behavior and uncertainty intact. Deepen investigation only for a concrete parity question. The NOT RUN status of test scenarios remains unchanged, and this document does not establish runtime or full functional acceptance. VDMS remains strictly read-only.

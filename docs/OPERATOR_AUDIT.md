@@ -1,6 +1,6 @@
 # Operator O01–O15 — sanitized first static pass
 
-Status: **SECOND STATIC PASS / STRICT GATE OPEN / NOT ACCEPTED**. Date: 2026-12-06.
+Status: **REFERENCE REGISTER / STATIC REVIEW ONLY / NOT A BLOCKER FOR VISUAL REDESIGN**. Date: 2026-12-06.
 
 This is a sanitized public summary of the first source-review pass. It contains no internal routes, private schemas, credentials, source excerpts or real data. VDMS remains read-only. No tests, builds, live requests, migrations or deployment were run.
 
@@ -80,3 +80,8 @@ The server-side mutation predicates remain authoritative; these projection gaps 
 
 ### Field, action and semantic selector crosswalk — O01–O15
 A targeted client inventory now records the visible fields, inputs, actions, status/empty/error copy and semantic selector hooks for all fifteen Operator units. It distinguishes informational/deferred sections from actual mutations and records the exact deletion confirmation inputs. The sign-in controls have stable username/password IDs and accessible labels; the shell exposes a labelled navigation with current-page semantics; alerts and operation results use status/alert roles. Operator and shared CSS class hooks all resolve to definitions. The crosswalk does not claim browser, keyboard, screen-reader or responsive acceptance. No component/browser test selectors or suite were found; no tests were run. See the sanitized traceability table in docs/OPERATOR_TRACEABILITY.md. Strict gate remains open.
+
+
+## Visual-first status clarification — 2026-12-06
+
+This Operator audit is a source-derived reference for screen redesign, not a release gate for visual concept work. Use the existing screen and this register to preserve visible fields, actions and states. Investigate deeper server details only when a concrete screen-level decision depends on them. Outstanding O11/O13–O15 findings remain visible and must not be silently represented as fixed; they do not prevent redesign of unrelated Operator screens. No VDMS writes are permitted.

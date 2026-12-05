@@ -92,3 +92,12 @@ Second pinned static pass mapped all 15 Operator units across UI/API/HTTP/runtim
 
 ### 02.8 — Operator O13–O15 capability projection parity addendum
 Read-side action flags were compared directly with their SQL write predicates. O13 omits active physical/continuation/recovery windows from can_enable; O14 omits the same window prerequisites from can_request; O15 omits exact sequence/schema and first-admin-authority checks from can_execute, and neither flag proves the optional worker is installed. Authoritative SQL writes still reject ineligible actions; no bypass identified. False-positive UI availability can return conflict and interact with the one-shot lockout. Keep server guards, align deterministic projections and add parity tests. No implementation/tests/runtime.
+
+
+## 02.8 — Transition to visual-first redesign (owner direction, 2026-12-06)
+
+The existing source inventory and targeted Platform/Operator findings are sufficient to begin screen-level visual redesign. Exhaustive backend, SQL, grant, worker and runtime evidence closure is no longer a prerequisite for creating visual concepts. The 79 working IDs, 171 scenario groups, Platform P01–P29 notes, Operator O01–O15 notes and S04 obligations are preserved as a reference register; no test status changes and no parity claim is implied.
+
+For each screen, inspect only the relevant VDMS client-side screen and directly connected UI dependencies, record visible fields/actions/states/localization/permission cues, then implement the visual concept in Asterisis with synthetic data. Investigate deeper server behavior only when a specific screen-level parity question requires it. VDMS remains read-only: no file writes, branches, commits, PRs, migrations, workflows, runtime mutations or deployments. Asterisis UI is the only repository changed.
+
+This transition supersedes earlier notes that required completion of every static audit item before ASTERISIS-03. Strict S04 remains required for a claim of full functional parity and for any later integration acceptance, but does not block the first visual pilot. ASTERISIS-03 is now the active next milestone.

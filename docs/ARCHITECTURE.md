@@ -5,3 +5,12 @@ Dependency direction: pinned UMDS foundations → reusable components → global
 Directories: upstream/ (lock and preparation), theme/foundations (base), theme/components (shared primitives), theme/modules (shell and behaviors), theme/sections (menu/content/footer), theme/templates (compositions), concepts (synthetic page redesigns), adapters (public generic contracts only), fixtures, tests, preview.
 
 Geometry: centered shell min(viewport,3072px,max(1920px,80vw)); rail 112/56px; mobile drawer <768px. Content padding 16/24px; region padding 12/16/24px; 16px column/component gap; row gap 24/32px. Explicit Full/Half/Third rows, container thresholds 916/1382px. Intrinsic/Bounded/Fluid separate from region sizing. No masonry. Footer text-only. Preserve source order and local overflow. All states and appearance modes share geometry. The initial shell is a structural prototype, not a certified full UMDS implementation.
+
+
+## Visual-first VDMS reference workflow
+
+VDMS is a read-only reference, not a development target. Inspect only the screen and directly related client-side files needed for the current redesign task. Create and modify concepts, adapters, fixtures, styles and documentation only in Asterisis UI. No VDMS branch, commit, PR, file write, migration, workflow, runtime mutation or deployment is part of this workflow.
+
+For each screen, define a bounded screen contract (visible fields, actions, states, localization, permission cues and responsive constraints), then compose the visual in Asterisis with synthetic data. Preserve existing behavior and do not move host authorization, validation, persistence or business rules into the theme. Unknown server behavior is recorded as unknown and investigated only if it blocks a specific parity decision. A complete backend/SQL audit is not a prerequisite for visual concept work.
+
+Visual acceptance is incremental and screen-scoped. It checks content coverage, hierarchy, control meaning, status semantics, loading/empty/error/conflict states and responsive behavior. It does not by itself certify API, server authorization, persistence, deployment or end-to-end functional parity. Strict S04 remains required for full parity/integration claims, not for beginning the visual redesign.
