@@ -1,6 +1,6 @@
 # Visual redesign plan — ASTERISIS-03
 
-Status: **AUTHORIZED TO START / SCREEN PILOT NOT YET IMPLEMENTED**. Date: 2026-12-06.
+Status: **FIRST PILOT IMPLEMENTED / BROWSER EVIDENCE AND OWNER REVIEW PENDING**. Date: 2026-12-06.
 
 ## Objective
 
@@ -82,3 +82,6 @@ After owner approval of the pilot direction, reuse accepted layout and component
 ## Immediate next action
 
 Select the first representative screen, produce its concise screen contract, then implement its visual concept in Asterisis. Do not wait for closure of unrelated backend audit items.
+
+
+Pilot selected: [Companies P04/P05](COMPANIES_PILOT.md). No full functional acceptance claimed.
