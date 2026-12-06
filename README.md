@@ -9,3 +9,6 @@ Open `preview/index.html` through a static HTTP server after preparing upstream 
 **Current work phase: ASTERISIS-03 — visual-first, functionality-preserving screen redesign.** Existing VDMS screens and components are inspected selectively and read-only; concepts, synthetic fixtures and implementation changes are created in Asterisis UI. Visual concept approval is separate from functional/runtime integration acceptance.
 
 Foundation baseline: ASTERISIS-01.8 — Notification Center Consolidated. See [version history](docs/VERSION_HISTORY.md) for the accepted baseline and historical corrective iterations.
+
+
+Visual pilot: https://eznzz.github.io/asterisis-ui/preview/#companies — Foundation reference: https://eznzz.github.io/asterisis-ui/preview/#overview.

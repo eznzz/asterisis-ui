@@ -119,3 +119,7 @@ Owner changed the sequencing: begin visual redesign from existing VDMS screens w
 
 ## ASTERISIS-03.1 — Companies visual pilot
 Implemented a synthetic P04/P05 concept at preview/#companies using the existing canonical shell, Data Grid, semantic Badge and controls. Explicit filter, 20-row first page, load more, summary selection and draft creation are interactive in memory. P06/P07, EN/EL localization, live permissions/async errors and full parity are pending. Browser checks added, not run in this session; performance baseline and owner visual approval pending. No VDMS/UMDS writes or pin changes. Next verify CI and pilot screenshots, then refine visual direction before scaling.
+
+
+### ASTERISIS-03.1 — Public entry correction
+Owner reported seeing the old foundation scaffold. CI run 47687925597 for the pilot completed successfully, including Pages deployment. The root entry previously redirected to the default Foundation hash; change the public root redirect to the Companies pilot. Keep /preview/#overview and existing foundation checks available. No VDMS or UMDS changes. New CI/deployment and owner visual review pending.
