@@ -5,3 +5,5 @@ playwright-report/
 
 /components/index.html
 /_site/
+
+/theme/components/buttons.generated.css

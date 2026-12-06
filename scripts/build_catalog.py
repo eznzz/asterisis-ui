@@ -36,3 +36,38 @@ found = re.findall(r'<section[^>]*id="([^"]+)"', html)
 if found != [s["id"] for s in registry["sections"]]:
     raise SystemExit("Catalog inventory mismatch")
 print(f"Generated {len(found)} canonical sections at {target}")
+
+# Export original canonical Button declarations without catalog-wide layout/reset.
+catalog_css = re.sub(r"/\*[\s\S]*?\*/", "", (up / "components/catalog.css").read_text())
+button_selectors = [
+    ".button", ".button:active:not(:disabled)", ".primary:active:not(:disabled)",
+    ".primary", ".primary:hover:not(:disabled)", ".secondary", ".secondary:hover",
+    ".ghost", ".ghost:hover", ".button:disabled", ".button.small", ".button.large",
+    ".button.loading", ":is(a,button,input,select):focus-visible",
+]
+def canonical_rule(selector):
+    found = re.findall(r"(?:^|})\s*" + re.escape(selector) + r"\s*\{([^{}]*)\}", catalog_css)
+    if len(found) != 1:
+        raise SystemExit("Canonical Button rule mismatch: " + selector)
+    return found[0]
+body_rule = re.match(r"\s*body\s*\{([^{}]*)\}", catalog_css)[1]
+aliases = ["surface", "subtle", "brand", "brand-hover", "button-text", "ring", "radius"]
+alias_declarations = []
+for alias in aliases:
+    found = re.findall(r"(?:^|;)\s*--" + re.escape(alias) + r":([^;]+);", body_rule)
+    if len(found) != 1:
+        raise SystemExit("Canonical Button alias mismatch: " + alias)
+    alias_declarations.append("--" + alias + ":" + found[0] + ";")
+scope = ":where(.aster-shell) "
+output = ["/* Generated from pinned UMDS components/catalog.css; do not edit. */",
+          scope + ".button{" + "".join(alias_declarations) + "font-family:var(--umds-font-body);cursor:pointer}"]
+for selector in button_selectors:
+    scoped = selector if selector.startswith(".button") else ":where(.button)" + selector if selector.startswith(".") else ".button:focus-visible"
+    output.append(scope + scoped + "{" + canonical_rule(selector) + "}")
+touch = re.search(r"@media\(pointer:coarse\)\{\.button,\.theme-button,\.umds-tab,\.check,\.umds-switch\{([^{}]+)\}\}", catalog_css)
+motion = re.search(r"@media\(prefers-reduced-motion:reduce\)\{\*,\*:before,\*:after\{([^{}]+)\}\}", catalog_css)
+if not touch or not motion:
+    raise SystemExit("Canonical Button media rule mismatch")
+output.append("@media(pointer:coarse){" + scope + ".button{" + touch[1] + "}}")
+output.append("@media(prefers-reduced-motion:reduce){" + scope + ".button{" + motion[1] + "}}")
+(root / "theme/components/buttons.generated.css").write_text("\n".join(output) + "\n")

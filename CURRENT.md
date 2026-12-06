@@ -123,3 +123,7 @@ Implemented a synthetic P04/P05 concept at preview/#companies using the existing
 
 ### ASTERISIS-03.1 — Public entry correction
 Owner reported seeing the old foundation scaffold. CI run 47687925597 for the pilot completed successfully, including Pages deployment. The root entry previously redirected to the default Foundation hash; change the public root redirect to the Companies pilot. Keep /preview/#overview and existing foundation checks available. No VDMS or UMDS changes. New CI/deployment and owner visual review pending.
+
+
+### ASTERISIS-03.1 — Canonical Button style correction
+Owner reported non-UMDS button appearance. Root cause: canonical Button classes were used without loading their base declarations from the pinned catalog stylesheet. Export exact selected Button rules and token aliases during the existing pinned catalog build, scoped to product buttons without importing catalog layout. Preserve canonical Liquid cascade, touch and reduced-motion behavior. Add computed-style comparison against the catalog in Light/Dark. Browser run and visual approval pending. No VDMS/UMDS writes or pin changes.

@@ -2,6 +2,7 @@
 @import url("../upstream/umds/tokens/tokens.css");
 @import url("../upstream/umds/components/conformity.css");
 @import url("../upstream/umds/style.css");
+@import url("components/buttons.generated.css");
 @import url("../upstream/umds/components/patterns.css");
 @import url("../upstream/umds/components/charts.css");
 @import url("../upstream/umds/components/essentials.css");
