@@ -35,3 +35,20 @@ test('Companies buttons match canonical UMDS catalog computed styles',async({pag
   expect(secondary).toEqual(await sample(page.locator('#buttons .button.secondary:not(:disabled)').first()));
  }
 });
+
+for(const width of [320,375,390,430]){
+ test('Companies mobile intrinsic grid and navigation glyph '+width,async({page},info)=>{
+  await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/preview/#companies');await page.evaluate(()=>document.fonts.ready);
+  const grid=page.locator('#company-grid'),frame=grid.locator('..');
+  await expect(grid).toBeVisible();
+  const metrics=await grid.evaluate(el=>{const frame=el.parentElement;return {pageFits:document.documentElement.scrollWidth<=innerWidth,localOverflow:frame.scrollWidth>frame.clientWidth,frameWidth:frame.clientWidth,gridWidth:el.getBoundingClientRect().width,unbroken:[...el.querySelectorAll('th,td,.umds-badge')].every(node=>{const s=getComputedStyle(node);return s.whiteSpace==='nowrap'&&s.overflowWrap==='normal'&&s.wordBreak==='normal'}),badgeFits:[...el.querySelectorAll('.umds-badge')].every(node=>node.scrollWidth<=node.clientWidth+1&&node.getBoundingClientRect().width<=node.closest('td').getBoundingClientRect().width)}});
+  expect(metrics.pageFits).toBeTruthy();expect(metrics.localOverflow).toBeTruthy();expect(metrics.gridWidth).toBeGreaterThan(metrics.frameWidth);expect(metrics.unbroken).toBeTruthy();expect(metrics.badgeFits).toBeTruthy();
+  await frame.evaluate(el=>{el.scrollLeft=el.scrollWidth});expect(await frame.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
+  await page.getByRole('button',{name:'Выбрать Northstar Marine'}).click();await expect(page.locator('#company-detail')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('#company-detail')).toBeHidden();
+  await frame.evaluate(el=>{el.scrollLeft=0});await page.screenshot({path:info.outputPath('companies-grid-'+width+'.png')});
+  await page.locator('#umdsMobileBurger').click();const glyph=page.locator('.sidebar a[href="#companies"] i');await expect(glyph).toBeVisible();
+  const icon=await glyph.evaluate(async el=>{const s=getComputedStyle(el,'::before');const char=s.content.replace(/^["']|["']$/g,'');const loaded=await document.fonts.load('900 16px "Font Awesome 6 Free"',char);return {content:s.content,loaded:loaded.length>0&&loaded.every(f=>f.status==='loaded'),width:el.getBoundingClientRect().width}});
+  expect(icon.content).not.toBe('none');expect(icon.content).not.toBe('normal');expect(icon.loaded).toBeTruthy();expect(icon.width).toBeGreaterThan(0);
+  await page.screenshot({path:info.outputPath('companies-sidebar-'+width+'.png')});
+ });
+}

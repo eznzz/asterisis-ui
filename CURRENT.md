@@ -135,3 +135,7 @@ Owner requires company details and new company via UMDS Side Sheet. Replaced inl
 
 ### ASTERISIS-03.1 — Publication blocker: theme transition sampling
 CI 47692323425 passed 29/30, including Side Sheet interactions; deployment skipped because Button comparison sampled an intermediate Dark primary background (112,135,175 instead of canonical 160,183,224), consistent with transition timing. Re-run comparison with reduced motion, explicit applied-theme assertion and polling for the resolved canonical primary token before sampling. Keep full computed-style comparison; no deployment bypass. New CI and public revision verification pending. No VDMS/UMDS changes.
+
+
+### ASTERISIS-03.1 — Mobile grid and navigation glyph correction
+Prior CI 47696566299 passed 30/30 and Pages deployment succeeded. Owner screenshot showed squeezed columns and broken words, despite document-width test. Preserve fluid frame and all five columns; allow intrinsic table width and horizontal scrolling only inside frame, prevent mid-word breaks in headers, values, Badge and row actions. Restore intrinsic mobile primary button sizing. Replace unsupported building glyph with existing pinned Font Awesome users glyph; remove unsupported plus glyph from create action. Add four mobile-width checks for local overflow, no document overflow, intact badges, reachable row action/Side Sheet, loaded sidebar glyph and screenshot evidence. New CI/publication and manual mobile acceptance pending. VDMS/UMDS unchanged.

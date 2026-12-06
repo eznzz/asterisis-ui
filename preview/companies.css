@@ -20,3 +20,15 @@
 .aster-companies [data-tone=error] .umds-dot{background:var(--umds-color-error)}
 #company-message[data-error=true]{color:var(--umds-color-error)}
 @media(max-width:767px){.aster-company-heading>button{inline-size:100%}.aster-company-toolbar .field{flex:1 1 12rem}}
+
+/* Continuous Workspace: intrinsic table internals inside the fluid scroll frame.
+   The host chooses readable columns; the canonical grid supplies visual styling. */
+.aster-companies .aster-company-panel .umds-data-scroll{min-inline-size:0;max-inline-size:100%}
+.aster-shell .content .aster-companies .umds-container #company-grid{table-layout:auto;inline-size:100%;min-inline-size:max-content;max-inline-size:none}
+#company-grid :is(th,td){overflow-wrap:normal;word-break:normal;white-space:nowrap}
+#company-grid .umds-badge{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex-shrink:0}
+#company-grid .button{white-space:nowrap}
+@media(max-width:767px){
+ .aster-company-heading>button{inline-size:auto;max-inline-size:100%}
+ .aster-company-toolbar .field{flex:1 1 10rem;max-inline-size:25rem}
+}
