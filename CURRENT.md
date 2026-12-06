@@ -131,3 +131,7 @@ Owner reported non-UMDS button appearance. Root cause: canonical Button classes 
 
 ### ASTERISIS-03.1 — Canonical Side Sheet and Button CI correction
 Owner requires company details and new company via UMDS Side Sheet. Replaced inline detail/form panel with two native canonical dialogs using pinned side-sheet.css and side-sheet.js; retained synthetic create validation, added unsaved-draft discard confirmation, focus restoration and canonical footer actions. Previous Button CI 47688749206 failed 1 of 30 due to computed flex blockification (inline-flex becomes flex in a flex container); deployment skipped. Adjust the test to compare actual visual properties rather than outer display serialization, keep flex verification. New CI, deployment, actual visual comparison and performance baseline pending. No VDMS/UMDS changes.
+
+
+### ASTERISIS-03.1 — Publication blocker: theme transition sampling
+CI 47692323425 passed 29/30, including Side Sheet interactions; deployment skipped because Button comparison sampled an intermediate Dark primary background (112,135,175 instead of canonical 160,183,224), consistent with transition timing. Re-run comparison with reduced motion, explicit applied-theme assertion and polling for the resolved canonical primary token before sampling. Keep full computed-style comparison; no deployment bypass. New CI and public revision verification pending. No VDMS/UMDS changes.
