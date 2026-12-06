@@ -12,9 +12,8 @@
 .aster-companies td,.aster-companies th{vertical-align:middle}
 .aster-companies td:last-child{white-space:nowrap}
 .aster-companies [data-selected=true]{background:var(--umds-color-selected-bg)}
-.aster-company-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:var(--umds-space-4);margin:0 0 var(--umds-space-4)}
-.aster-company-details dd{margin:var(--umds-space-1) 0 0;overflow-wrap:anywhere}
-#company-create{display:grid;gap:var(--umds-space-4);max-inline-size:40rem}
+/* Side Sheet geometry and form spacing are owned by canonical UMDS. */
+#company-form-error{color:var(--umds-color-error)}
 .aster-companies [data-tone=muted] .umds-dot{background:var(--umds-color-muted)}
 .aster-companies [data-tone=success] .umds-dot{background:var(--umds-color-success)}
 .aster-companies [data-tone=warning] .umds-dot{background:var(--umds-color-warning)}

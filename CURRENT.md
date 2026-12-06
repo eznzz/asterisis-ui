@@ -127,3 +127,7 @@ Owner reported seeing the old foundation scaffold. CI run 47687925597 for the pi
 
 ### ASTERISIS-03.1 — Canonical Button style correction
 Owner reported non-UMDS button appearance. Root cause: canonical Button classes were used without loading their base declarations from the pinned catalog stylesheet. Export exact selected Button rules and token aliases during the existing pinned catalog build, scoped to product buttons without importing catalog layout. Preserve canonical Liquid cascade, touch and reduced-motion behavior. Add computed-style comparison against the catalog in Light/Dark. Browser run and visual approval pending. No VDMS/UMDS writes or pin changes.
+
+
+### ASTERISIS-03.1 — Canonical Side Sheet and Button CI correction
+Owner requires company details and new company via UMDS Side Sheet. Replaced inline detail/form panel with two native canonical dialogs using pinned side-sheet.css and side-sheet.js; retained synthetic create validation, added unsaved-draft discard confirmation, focus restoration and canonical footer actions. Previous Button CI 47688749206 failed 1 of 30 due to computed flex blockification (inline-flex becomes flex in a flex container); deployment skipped. Adjust the test to compare actual visual properties rather than outer display serialization, keep flex verification. New CI, deployment, actual visual comparison and performance baseline pending. No VDMS/UMDS changes.
