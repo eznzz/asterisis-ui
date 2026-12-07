@@ -1,7 +1,13 @@
+/* Auth composition only; pinned UMDS supplies controls and semantic tokens. */
 #platform-auth-mount[hidden],.aster-shell[hidden]{display:none!important}
-.aster-auth-layout{min-block-size:100dvh;display:grid;place-items:center;padding:var(--umds-space-4);box-sizing:border-box}
-.aster-auth-panel{inline-size:min(100%,28rem);min-inline-size:0;box-sizing:border-box;display:grid;gap:var(--umds-space-4)}
-.aster-auth-form{display:grid;gap:var(--umds-space-4)}
-.aster-auth-form .button{justify-self:start}
-.aster-auth-muted{color:var(--umds-color-muted)}
-.aster-auth-error{color:var(--umds-color-error)}
+.aster-auth-layout{min-block-size:100dvh;display:grid;place-items:center;padding:var(--umds-space-6);box-sizing:border-box;color:var(--umds-color-text);font-family:var(--umds-font-body)}
+.aster-auth-panel{inline-size:min(100%,640px);min-inline-size:0;box-sizing:border-box;gap:var(--umds-space-6);padding:var(--umds-space-6)}
+.aster-auth-heading{display:grid;gap:var(--umds-space-2)}
+.aster-auth-heading>*{margin:0}
+.aster-auth-title{font-size:var(--umds-type-page-title-size);font-weight:var(--umds-type-page-title-weight);line-height:var(--umds-type-page-title-line);overflow-wrap:anywhere}
+.aster-auth-description,.aster-auth-muted{color:var(--umds-color-muted);font-size:var(--umds-type-body-size);line-height:var(--umds-type-body-line);font-weight:var(--umds-type-body-weight)}
+.aster-auth-form{--_component-max:640px;display:grid;gap:var(--umds-space-4)}
+.aster-auth-form .field{--_component-max:400px}
+.aster-auth-form .button{justify-self:start;margin-block-start:var(--umds-space-2)}
+.aster-auth-error{color:var(--umds-color-error);margin:0;overflow-wrap:anywhere}
+@media(max-width:767px){.aster-auth-layout{padding:var(--umds-space-4)}.aster-auth-panel{padding:var(--umds-space-3)}}

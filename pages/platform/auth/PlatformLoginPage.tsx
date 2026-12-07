@@ -11,11 +11,11 @@ export function PlatformLoginPage({adapter,onAuthenticated}:{adapter:PlatformAut
   catch{setPassword('');setError('Не удалось выполнить вход. Повторите попытку.')}
   finally{busy.current=false;setPending(false)}
  }
- return <AuthLayout><header><p className="aster-auth-muted">Asterisis · Platform</p><h1 id="platform-login-title" className="umds-compact-title">Вход</h1><p className="umds-compact-description">Демонстрационная авторизация</p></header>
- <form onSubmit={submit} aria-busy={pending} className="aster-auth-form">
- <div className="field"><label htmlFor="platform-login">Логин</label><input id="platform-login" name="login" value={login} onChange={e=>{setLogin(e.target.value);setError('')}} required autoComplete="username" disabled={pending}/></div>
- <div className="field"><label htmlFor="platform-password">Пароль</label><input id="platform-password" name="password" type="password" value={password} onChange={e=>{setPassword(e.target.value);setError('')}} required autoComplete="current-password" disabled={pending}/></div>
+ return <AuthLayout><header className="aster-auth-heading"><p className="aster-auth-muted">Asterisis · Platform</p><h1 id="platform-login-title" className="aster-auth-title">Вход</h1><p className="aster-auth-description">Демонстрационная авторизация</p></header>
+ <form onSubmit={submit} aria-busy={pending} className="aster-auth-form umds-width-bounded">
+ <div className="field umds-width-bounded"><label htmlFor="platform-login">Логин</label><input id="platform-login" name="login" value={login} onChange={e=>{setLogin(e.target.value);setError('')}} required autoComplete="username" disabled={pending}/></div>
+ <div className="field umds-width-bounded"><label htmlFor="platform-password">Пароль</label><input id="platform-password" name="password" type="password" value={password} onChange={e=>{setPassword(e.target.value);setError('')}} required autoComplete="current-password" disabled={pending}/></div>
  {error&&<p role="alert" className="aster-auth-error">{error}</p>}
- <button className="button primary" type="submit" disabled={pending}>{pending?'Вход…':'Войти'}</button>
- </form><p className="aster-auth-muted">Только синтетические данные: demo / demo-only. Не вводите реальные учётные данные VDMS.</p></AuthLayout>;
+ <button className="button primary umds-width-intrinsic" type="submit" disabled={pending}>{pending?'Вход…':'Войти'}</button>
+ </form><p className="hint umds-hint--grouped">Только синтетические данные: demo / demo-only. Не вводите реальные учётные данные VDMS.</p></AuthLayout>;
 }
