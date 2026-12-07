@@ -147,3 +147,26 @@ Previous mobile CI 47702640510 passed 34/34 and Pages deployment succeeded. Owne
 
 ### ASTERISIS-03.1 — Shared record activity rule
 Owner requests successful creates/edits mark records Unseen and generate Notification Center events across all modules. Added normative Asterisis product contract and links in development rules, manifesto, architecture, redesign plan and Companies pilot. Preserve pinned UMDS distinct module unseen and bell attention counters. Proposed revision-scoped read reconciliation and mass-Seen distinction documented for review. Documentation only; shared adapter and Companies event integration not implemented or tested by this checkpoint. No VDMS/UMDS writes or pin changes. Next implement Companies create event integration and regression cases; edit when profile exists.
+
+
+## ASTERISIS-03.1 — Current handover (2026-12-07)
+
+Status: visual pilot implemented; owner visual acceptance and performance baseline remain open. Latest verified code/documentation baseline: dca6a2d289a27976460125ea926a7b39192b8d8f. GitHub Actions run 47766017832 completed successfully: 36 browser tests passed in 15.1 s, including company novelty tests at 390 and 1440 px; shell and Pages deployment jobs succeeded. Previous mobile widths 320/375/390/430 px passed. Public preview: https://eznzz.github.io/asterisis-ui/preview/#companies. CI deployment evidence is not independent live-browser inspection or manual visual acceptance.
+
+### Delivered
+- Foundation 01.8, pinned UMDS shell and component catalog; Companies P04/P05 synthetic HTML/CSS/JavaScript pilot with explicit status filtering, pagination, summary selection and create draft.
+- Canonical Button styles exported from pinned UMDS catalog; actual style comparison in Light/Dark. Canonical Side Sheet for details and creation, dirty-draft discard confirmation, focus restoration.
+- Mobile intrinsic table internals inside fluid scroll frame, no mid-word wrapping of table labels/statuses, supported users sidebar glyph, intrinsic primary button.
+- New company is Unseen, successful detail opening marks it Seen; canonical dot independent of status, in-memory state preserved across filter/load. Notification linkage not yet implemented.
+- Owner-directed create/update activity rule in docs/NOTIFICATION_CONTRACT.md: successful creation/substantive edit marks record Unseen and emits linked informational event. Preserve distinct module unseen-event count and bell outstanding-attention count; no duplicate or false-success events. Revision-scoped reconciliation policy documented as proposed, not yet tested.
+
+### Delivery format clarification
+Current preview is not a drop-in replacement for the React/TypeScript host. Existing roadmap provides a separate integration-package milestone. Proposed direction for owner confirmation: make each approved screen deliverable a reusable React/TypeScript page/component set, with host adapter interface, canonical UMDS dependencies, synthetic standalone preview, mapping to host entry points/props/types/actions and integration/rollback instructions. Prefer one reusable implementation for preview and eventual integration rather than independently maintained HTML and React copies. Preserve existing host API/auth/validation/business logic; never invent endpoints. Public Asterisis must not contain private host source, sensitive routes/schemas or real data; host-specific mapping containing private material belongs in a separate private handover. A candidate must pass applicable type/build and interaction checks before being called integration-ready; actual drop-in compatibility requires owner-controlled host verification. This is a proposed delivery-format refinement, not an implemented React port or authorization to modify VDMS.
+
+### Next actions
+1. Implement one shared activity adapter and connect Companies creation to existing Notification Center, including exact record opening and Seen reconciliation; test counter separation and failure/duplicate behavior. Profile edit P06 and activation P07 not implemented.
+2. Obtain owner confirmation of React/TypeScript delivery format and decide whether to convert the pilot now before expanding to other pages; avoid duplicate implementations.
+3. Complete visual review and comparative Solid/Liquid performance baseline before scaling. EN/EL, full runtime parity and integration acceptance are pending. The 79 IDs / 171 scenario groups remain the reference register, not 36 executed browser tests.
+4. Continue screen-by-screen with targeted read-only inspection, not exhaustive unrelated backend audit.
+
+Write exclusively to Asterisis UI. VDMS and UMDS remain read-only, pinned, no upstream writes or sync. Documentation-only checkpoint; no code changes, tests or deployment triggered by this task manually.
