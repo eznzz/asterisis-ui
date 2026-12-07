@@ -5,3 +5,6 @@ Owner correction: company summary and create draft use the canonical UMDS Side S
 
 
 Mobile visual correction: use the canonical fluid Data Grid frame with intrinsic-width table internals and local horizontal scroll. Preserve all columns and unbroken labels/statuses; keep mobile Primary intrinsic. Sidebar Companies uses the pinned supported users glyph. Four viewport regression checks added; owner visual approval pending.
+
+
+Seen/Unseen: newly created synthetic drafts are unseen until their detail sheet is successfully opened. Use canonical Data Grid novelty dot independently of the draft Badge. Filtering/loading preserves the session-local record state. Initial fixtures are seen; reload resets the synthetic workspace. No host persistence or notification-counter change. Browser verification pending.

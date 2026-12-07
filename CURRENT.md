@@ -139,3 +139,7 @@ CI 47692323425 passed 29/30, including Side Sheet interactions; deployment skipp
 
 ### ASTERISIS-03.1 — Mobile grid and navigation glyph correction
 Prior CI 47696566299 passed 30/30 and Pages deployment succeeded. Owner screenshot showed squeezed columns and broken words, despite document-width test. Preserve fluid frame and all five columns; allow intrinsic table width and horizontal scrolling only inside frame, prevent mid-word breaks in headers, values, Badge and row actions. Restore intrinsic mobile primary button sizing. Replace unsupported building glyph with existing pinned Font Awesome users glyph; remove unsupported plus glyph from create action. Add four mobile-width checks for local overflow, no document overflow, intact badges, reachable row action/Side Sheet, loaded sidebar glyph and screenshot evidence. New CI/publication and manual mobile acceptance pending. VDMS/UMDS unchanged.
+
+
+### ASTERISIS-03.1 — Company Seen/Unseen
+Previous mobile CI 47702640510 passed 34/34 and Pages deployment succeeded. Owner reported missing novelty marker after creating company. New synthetic drafts start unseen; initial fixtures start seen. Use pinned Data Grid `data-umds-unseen` and canonical dot-only marker, accessible label, unchanged business Badge. Successful opening of detail Side Sheet marks only that record seen without replacing its opener; filter/load retains state in memory. No new notification or attention counter, no persistent or host read-state API. Added mobile/desktop regression tests; new CI and deployment pending. No VDMS/UMDS writes.

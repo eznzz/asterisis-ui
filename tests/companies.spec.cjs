@@ -52,3 +52,19 @@ for(const width of [320,375,390,430]){
   await page.screenshot({path:info.outputPath('companies-sidebar-'+width+'.png')});
  });
 }
+
+for(const width of [390,1440]){
+ test('Company novelty is independent of draft status and survives list rendering '+width,async({page},info)=>{
+  await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/preview/#companies');
+  const rows=page.locator('#company-rows tr');await expect(rows.locator('.umds-unseen-marker:visible')).toHaveCount(0);
+  await page.locator('#company-new').click();await page.locator('#company-code').fill('novelty-demo');await page.locator('#company-name').fill('Novelty Demo');await page.locator('#company-save').click();
+  await expect(page.locator('#company-create-sheet')).toBeHidden();
+  const row=rows.filter({hasText:'novelty-demo'}),marker=row.locator('.umds-data-name > .umds-unseen-marker'),status=row.locator('.umds-badge');
+  await expect(row).toHaveAttribute('data-umds-unseen','true');await expect(marker).toBeVisible();await expect(marker).toHaveAccessibleName('Новое');await expect(status).toHaveText('Черновик');await expect(status).toHaveAttribute('data-tone','muted');
+  await page.locator('#company-filter').selectOption('active');await page.locator('#company-load').click();await expect(row).toHaveCount(0);
+  await page.locator('#company-filter').selectOption('draft');await page.locator('#company-load').click();await expect(marker).toBeVisible();
+  await page.screenshot({path:info.outputPath('company-unseen-'+width+'.png')});
+  const opener=row.getByRole('button',{name:'Выбрать Novelty Demo'});await opener.click();await expect(page.locator('#company-detail')).toBeVisible();await expect(row).toHaveAttribute('data-umds-unseen','false');await expect(marker).toBeHidden();await page.keyboard.press('Escape');await expect(page.locator('#company-detail')).toBeHidden();await expect(opener).toBeFocused();
+  await page.locator('#company-load').click();await expect(row).toHaveAttribute('data-umds-unseen','false');await expect(marker).toBeHidden();await expect(status).toHaveText('Черновик');await expect(status).toHaveAttribute('data-tone','muted');
+ });
+}
