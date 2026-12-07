@@ -7,3 +7,5 @@ playwright-report/
 /_site/
 
 /theme/components/buttons.generated.css
+
+/preview/companies.bundle.js
