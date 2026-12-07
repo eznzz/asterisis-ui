@@ -58,7 +58,7 @@ for alias in aliases:
     if len(found) != 1:
         raise SystemExit("Canonical Button alias mismatch: " + alias)
     alias_declarations.append("--" + alias + ":" + found[0] + ";")
-scope = ":where(.aster-shell) "
+scope = ":where(.aster-shell,.aster-auth-layout) "
 output = ["/* Generated from pinned UMDS components/catalog.css; do not edit. */",
           scope + ".button{" + "".join(alias_declarations) + "font-family:var(--umds-font-body);cursor:pointer}"]
 for selector in button_selectors:

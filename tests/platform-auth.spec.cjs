@@ -16,3 +16,19 @@ test('Platform demo login fits a narrow mobile viewport',async({page})=>{
  await page.setViewportSize({width:320,height:700});await page.goto('/preview/?platform=demo#login');
  await expect(page.getByLabel('Пароль')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
+
+for(const theme of ['light','dark']) test('Platform login button matches pinned UMDS catalog '+theme,async({page},info)=>{ 
+ await page.setViewportSize({width:1440,height:900});await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/preview/#overview');await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();await page.locator('input[name=umds-theme-choice][value='+theme+']').check();
+ await expect(page.locator('body')).toHaveClass(theme==='dark'?/\bdark\b/:/^(?!.*\bdark\b).*$/);
+ await page.goto('/preview/?platform=demo#login');await page.mouse.move(0,0);await page.evaluate(()=>document.fonts.ready);
+ const button=page.getByRole('button',{name:'Войти',exact:true});
+ const props=['backgroundColor','color','borderTopColor','borderTopWidth','borderTopLeftRadius','minHeight','paddingLeft','paddingTop','fontFamily','fontSize','fontWeight','lineHeight'];
+ const sample=l=>l.evaluate((el,props)=>Object.fromEntries(props.map(p=>[p,getComputedStyle(el)[p]])),props);
+ const actual=await sample(button);expect(await button.evaluate(el=>getComputedStyle(el).display)).toMatch(/^(inline-)?flex$/);
+ expect(await page.locator('#platform-login').evaluate(el=>el.getBoundingClientRect().width)).toBeLessThanOrEqual(400);
+ await page.screenshot({path:info.outputPath('platform-login-'+theme+'.png')});
+ await page.goto('/components/#buttons');await page.mouse.move(0,0);await page.evaluate(()=>document.fonts.ready);
+ await expect(page.locator('body')).toHaveClass(theme==='dark'?/\bdark\b/:/^(?!.*\bdark\b).*$/);
+ expect(actual).toEqual(await sample(page.locator('#buttons .button.primary:not(:disabled)').first()));
+});
