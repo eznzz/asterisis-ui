@@ -14,3 +14,6 @@ VDMS is a read-only reference, not a development target. Inspect only the screen
 For each screen, define a bounded screen contract (visible fields, actions, states, localization, permission cues and responsive constraints), then compose the visual in Asterisis with synthetic data. Preserve existing behavior and do not move host authorization, validation, persistence or business rules into the theme. Unknown server behavior is recorded as unknown and investigated only if it blocks a specific parity decision. A complete backend/SQL audit is not a prerequisite for visual concept work.
 
 Visual acceptance is incremental and screen-scoped. It checks content coverage, hierarchy, control meaning, status semantics, loading/empty/error/conflict states and responsive behavior. It does not by itself certify API, server authorization, persistence, deployment or end-to-end functional parity. Strict S04 remains required for full parity/integration claims, not for beginning the visual redesign.
+
+
+Record mutation and activity integration use a shared host adapter as specified in [Notification contract](NOTIFICATION_CONTRACT.md); no per-screen independent notification store or host business logic in theme.

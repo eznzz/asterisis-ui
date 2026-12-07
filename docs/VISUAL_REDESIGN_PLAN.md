@@ -85,3 +85,6 @@ Select the first representative screen, produce its concise screen contract, the
 
 
 Pilot selected: [Companies P04/P05](COMPANIES_PILOT.md). No full functional acceptance claimed.
+
+
+Apply the [record activity and Notification Center contract](NOTIFICATION_CONTRACT.md) to each create/edit concept. Companies creation is the first integration target; editing is pending. This owner-directed extension is tracked separately from source parity.

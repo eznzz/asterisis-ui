@@ -8,3 +8,6 @@ Mobile visual correction: use the canonical fluid Data Grid frame with intrinsic
 
 
 Seen/Unseen: newly created synthetic drafts are unseen until their detail sheet is successfully opened. Use canonical Data Grid novelty dot independently of the draft Badge. Filtering/loading preserves the session-local record state. Initial fixtures are seen; reload resets the synthetic workspace. No host persistence or notification-counter change. Browser verification pending.
+
+
+Owner-directed next extension: [shared record activity contract](NOTIFICATION_CONTRACT.md). Current local novelty behavior is not yet linked to Notification Center; integrate successful creation first, then successful profile edits when available. Prior statement of no notification-counter change remains valid for current implementation only; ordinary activity changes module unseen counts, not global attention count.

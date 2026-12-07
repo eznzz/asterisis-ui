@@ -143,3 +143,7 @@ Prior CI 47696566299 passed 30/30 and Pages deployment succeeded. Owner screensh
 
 ### ASTERISIS-03.1 — Company Seen/Unseen
 Previous mobile CI 47702640510 passed 34/34 and Pages deployment succeeded. Owner reported missing novelty marker after creating company. New synthetic drafts start unseen; initial fixtures start seen. Use pinned Data Grid `data-umds-unseen` and canonical dot-only marker, accessible label, unchanged business Badge. Successful opening of detail Side Sheet marks only that record seen without replacing its opener; filter/load retains state in memory. No new notification or attention counter, no persistent or host read-state API. Added mobile/desktop regression tests; new CI and deployment pending. No VDMS/UMDS writes.
+
+
+### ASTERISIS-03.1 — Shared record activity rule
+Owner requests successful creates/edits mark records Unseen and generate Notification Center events across all modules. Added normative Asterisis product contract and links in development rules, manifesto, architecture, redesign plan and Companies pilot. Preserve pinned UMDS distinct module unseen and bell attention counters. Proposed revision-scoped read reconciliation and mass-Seen distinction documented for review. Documentation only; shared adapter and Companies event integration not implemented or tested by this checkpoint. No VDMS/UMDS writes or pin changes. Next implement Companies create event integration and regression cases; edit when profile exists.

@@ -6,3 +6,7 @@ UMDS Constitution and Continuous Workspace are authoritative for visual and inte
 ## VDMS reference boundary and redesign method
 
 Existing VDMS screens are used only as read-only visual/behavior references. Asterisis UI is the sole implementation repository. Redesign is screen-by-screen: inspect the minimum relevant client surface, capture a bounded field/action/state contract, implement with synthetic fixtures and pinned UMDS components, then compare and review. Do not require exhaustive backend/SQL/grant/runtime audit before visual concept work. Do not invent capabilities or change business behavior. Visual approval and complete functional/integration acceptance remain separate.
+
+
+## Record activity
+Successful record creation or substantive editing must mark the record Unseen and emit a linked informational Notification Center event under the [record activity contract](NOTIFICATION_CONTRACT.md). Preserve UMDS attention/Seen/acknowledgement distinctions. This owner-directed product extension is not a claim about existing VDMS behavior.
