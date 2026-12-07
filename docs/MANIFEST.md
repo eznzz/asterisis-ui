@@ -10,3 +10,6 @@ Existing VDMS screens are used only as read-only visual/behavior references. Ast
 
 ## Record activity
 Successful record creation or substantive editing must mark the record Unseen and emit a linked informational Notification Center event under the [record activity contract](NOTIFICATION_CONTRACT.md). Preserve UMDS attention/Seen/acknowledgement distinctions. This owner-directed product extension is not a claim about existing VDMS behavior.
+
+## Confirmed target
+Asterisis is a coherent modernization of the in-scope VDMS web interface, preserving section hierarchy, navigation, screen inventory, workflows and semantic behavior while applying pinned UMDS visual rules. Every new screen uses a single reusable React/TypeScript implementation for preview and future host integration. Preserve host-owned business rules, permissions and persistence; no private source copying or upstream writes. Functional equivalence requires separate evidence.

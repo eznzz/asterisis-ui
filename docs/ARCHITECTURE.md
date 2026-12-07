@@ -20,3 +20,6 @@ Record mutation and activity integration use a shared host adapter as specified 
 
 ## React/TypeScript delivery (owner approved)
 Use one reusable TSX screen for preview and eventual host integration. Keep pinned UMDS CSS and lifecycle controllers, destroy bindings on unmount. Public adapters are generic and synthetic; host-specific mapping stays private. The pilot synchronous adapter is a migration boundary only; asynchronous host operations, permissions, errors and revision reconciliation require explicit acceptance before integration.
+
+## Coherent interface scope
+Preserve VDMS section hierarchy and workflow relationships across Platform, Operator and Application within the approved inventory, rather than isolated demo screens. React/TypeScript screens are reusable presentation implementations with explicit adapter boundaries. Keep routing and host-specific contracts separate from public synthetic preview; no claim of drop-in compatibility without host acceptance.
