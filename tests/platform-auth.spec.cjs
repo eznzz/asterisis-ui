@@ -40,7 +40,9 @@ for(const theme of ['light','dark']) test('Platform login button matches pinned 
  const desktop=await Promise.all([visual.boundingBox(),main.boundingBox()]);
  expect(desktop[0].x+desktop[0].width).toBeLessThanOrEqual(desktop[1].x+1);
  const toggle=page.locator('.aster-auth-toolbar button');const initial=await toggle.getAttribute('aria-pressed');
+ await expect(toggle).toHaveText(initial==='true'?'Светлая тема':'Тёмная тема');await expect(toggle.locator('i,svg')).toHaveCount(0);
  await toggle.click();await expect(toggle).toHaveAttribute('aria-pressed',initial==='true'?'false':'true');
+ await expect(toggle).toHaveText(initial==='true'?'Тёмная тема':'Светлая тема');await expect(toggle.locator('i,svg')).toHaveCount(0);
  await page.reload();await expect(toggle).toHaveAttribute('aria-pressed',initial==='true'?'false':'true');
  await page.screenshot({path:info.outputPath('split-desktop.png')});
  await page.setViewportSize({width:390,height:844});const mobile=await Promise.all([visual.boundingBox(),main.boundingBox()]);
