@@ -1,7 +1,19 @@
-/* Auth composition only; pinned UMDS supplies controls and semantic tokens. */
+/* Split composition reference: ui-monitoring-project/modules/auth/login.html + login.css.
+ * Only current pinned UMDS tokens and controls are used; no legacy VMS palette. */
 #platform-auth-mount[hidden],.aster-shell[hidden]{display:none!important}
-.aster-auth-layout{min-block-size:100dvh;display:grid;place-items:center;padding:var(--umds-space-6);box-sizing:border-box;color:var(--umds-color-text);font-family:var(--umds-font-body)}
-.aster-auth-panel{inline-size:min(100%,640px);min-inline-size:0;box-sizing:border-box;gap:var(--umds-space-6);padding:var(--umds-space-6)}
+.aster-auth-layout{min-block-size:100dvh;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);box-sizing:border-box;color:var(--umds-color-text);font-family:var(--umds-font-body)}
+.aster-auth-visual{min-inline-size:0;display:flex;flex-direction:column;justify-content:space-between;gap:var(--umds-space-8);padding:var(--umds-space-16);background:var(--umds-color-primary);color:var(--umds-color-on-primary)}
+.aster-auth-brand{display:flex;align-items:center;gap:var(--umds-space-3);font-size:var(--umds-type-brand-size);line-height:var(--umds-type-brand-line);font-weight:var(--umds-type-brand-weight)}
+.aster-auth-brand .sidebar__logo-mark{background:var(--umds-color-on-primary);color:var(--umds-color-primary);flex-shrink:0}
+.aster-auth-brand small{display:block;font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line);font-weight:var(--umds-type-caption-weight)}
+.aster-auth-visual-copy{max-inline-size:540px;display:grid;gap:var(--umds-space-4)}
+.aster-auth-visual-copy p,.aster-auth-visual footer{margin:0;color:inherit;overflow-wrap:anywhere}
+.aster-auth-display{font-size:var(--umds-type-display-size);font-weight:var(--umds-type-display-weight);line-height:var(--umds-type-display-line);letter-spacing:var(--umds-type-display-tracking)}
+.aster-auth-visual footer{font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line)}
+.aster-auth-main{min-inline-size:0;display:flex;align-items:center;justify-content:center;padding:var(--umds-space-12);background:var(--umds-color-canvas)}
+.aster-auth-box{inline-size:min(100%,488px);min-inline-size:0;display:grid;gap:var(--umds-space-4)}
+.aster-auth-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--umds-space-3)}
+.aster-auth-panel{min-inline-size:0;box-sizing:border-box;display:grid;gap:var(--umds-space-6);padding:var(--umds-space-8);background:var(--umds-color-surface);border:1px solid var(--umds-color-border);border-radius:var(--umds-radius-panel);box-shadow:var(--umds-shadow-panel)}
 .aster-auth-heading{display:grid;gap:var(--umds-space-2)}
 .aster-auth-heading>*{margin:0}
 .aster-auth-title{font-size:var(--umds-type-page-title-size);font-weight:var(--umds-type-page-title-weight);line-height:var(--umds-type-page-title-line);overflow-wrap:anywhere}
@@ -10,4 +22,7 @@
 .aster-auth-form .field{--_component-max:400px}
 .aster-auth-form .button{justify-self:start;margin-block-start:var(--umds-space-2)}
 .aster-auth-error{color:var(--umds-color-error);margin:0;overflow-wrap:anywhere}
-@media(max-width:767px){.aster-auth-layout{padding:var(--umds-space-4)}.aster-auth-panel{padding:var(--umds-space-3)}}
+.aster-auth-reference{margin:0;color:var(--umds-color-muted);font-size:var(--umds-type-caption-size);line-height:var(--umds-type-caption-line)}
+.aster-auth-reference a{color:var(--umds-color-primary)}
+@media(max-width:900px){.aster-auth-layout{grid-template-columns:minmax(0,1fr)}.aster-auth-visual{padding:var(--umds-space-6);gap:var(--umds-space-6)}.aster-auth-visual footer{display:none}.aster-auth-main{align-items:start;padding:var(--umds-space-6)}}
+@media(max-width:480px){.aster-auth-visual,.aster-auth-main{padding:var(--umds-space-4)}.aster-auth-panel{padding:var(--umds-space-4)}}

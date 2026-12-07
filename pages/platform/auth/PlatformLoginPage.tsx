@@ -11,11 +11,11 @@ export function PlatformLoginPage({adapter,onAuthenticated}:{adapter:PlatformAut
   catch{setPassword('');setError('Не удалось выполнить вход. Повторите попытку.')}
   finally{busy.current=false;setPending(false)}
  }
- return <AuthLayout><header className="aster-auth-heading"><p className="aster-auth-muted">Asterisis · Platform</p><h1 id="platform-login-title" className="aster-auth-title">Вход</h1><p className="aster-auth-description">Демонстрационная авторизация</p></header>
+ return <AuthLayout titleId="platform-login-title" description="Администрирование платформы и работа компании разграничены. Вход в административное пространство Platform."><header className="aster-auth-heading"><p className="aster-auth-muted">Начало работы · Platform</p><h1 id="platform-login-title" className="aster-auth-title">Вход в систему</h1><p className="aster-auth-description">Введите логин и пароль для входа в демонстрационное пространство Platform.</p></header>
  <form onSubmit={submit} aria-busy={pending} className="aster-auth-form umds-width-bounded">
  <div className="field umds-width-bounded"><label htmlFor="platform-login">Логин</label><input id="platform-login" name="login" value={login} onChange={e=>{setLogin(e.target.value);setError('')}} required autoComplete="username" disabled={pending}/></div>
  <div className="field umds-width-bounded"><label htmlFor="platform-password">Пароль</label><input id="platform-password" name="password" type="password" value={password} onChange={e=>{setPassword(e.target.value);setError('')}} required autoComplete="current-password" disabled={pending}/></div>
  {error&&<p role="alert" className="aster-auth-error">{error}</p>}
- <button className="button primary umds-width-intrinsic" type="submit" disabled={pending}>{pending?'Вход…':'Войти'}</button>
+ <button className="button primary umds-width-intrinsic" type="submit" disabled={pending}><i className="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"/> {pending?'Вход…':'Войти'}</button>
  </form><p className="hint umds-hint--grouped">Только синтетические данные: demo / demo-only. Не вводите реальные учётные данные VDMS.</p></AuthLayout>;
 }

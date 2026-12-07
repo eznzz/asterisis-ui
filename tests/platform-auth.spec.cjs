@@ -32,3 +32,19 @@ for(const theme of ['light','dark']) test('Platform login button matches pinned 
  await expect(page.locator('body')).toHaveClass(theme==='dark'?/\bdark\b/:/^(?!.*\bdark\b).*$/);
  expect(actual).toEqual(await sample(page.locator('#buttons .button.primary:not(:disabled)').first()));
 });
+
+ test('Login split composition stacks on mobile and uses canonical theme controller',async({page},info)=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto('/preview/?platform=demo#login');
+ const visual=page.locator('.aster-auth-visual'),main=page.locator('.aster-auth-main');
+ await expect(visual).toBeVisible();await expect(main).toBeVisible();
+ const desktop=await Promise.all([visual.boundingBox(),main.boundingBox()]);
+ expect(desktop[0].x+desktop[0].width).toBeLessThanOrEqual(desktop[1].x+1);
+ const toggle=page.locator('.aster-auth-toolbar button');const initial=await toggle.getAttribute('aria-pressed');
+ await toggle.click();await expect(toggle).toHaveAttribute('aria-pressed',initial==='true'?'false':'true');
+ await page.reload();await expect(toggle).toHaveAttribute('aria-pressed',initial==='true'?'false':'true');
+ await page.screenshot({path:info.outputPath('split-desktop.png')});
+ await page.setViewportSize({width:390,height:844});const mobile=await Promise.all([visual.boundingBox(),main.boundingBox()]);
+ expect(mobile[0].y+mobile[0].height).toBeLessThanOrEqual(mobile[1].y+1);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.screenshot({path:info.outputPath('split-mobile.png'),fullPage:true});
+ });
