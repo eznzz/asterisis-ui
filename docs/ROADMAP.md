@@ -44,3 +44,6 @@ The strict S04 evidence register remains in force for any claim of complete func
 ## Performance gates
 
 See [Performance acceptance](PERFORMANCE_ACCEPTANCE.md). Establish the visual pilot's Solid and Liquid baseline before broad screen implementation; measure regressions as screen batches are added; repeat on the integrated build only during a separately authorized integration stage. Static review and proposed budgets are not measured passes.
+
+## Owner-approved journey-first sequence (after Companies pilot)
+Owner accepted current Companies visual pilot and reusable shell architecture. Continue with reusable Sidebar/Content/Footer and configurable navigation, Platform authentication, session and navigation, actual Platform landing screen, shared activity adapter, then remaining Companies and Platform workflows; Operator and Application follow. Auth candidate may be developed in isolation while shell extraction and private reference recovery proceed. Preserve the accepted pilot and verify actual VDMS journey before claiming parity. No guessed host routes or credentials.

@@ -23,3 +23,6 @@ Use one reusable TSX screen for preview and eventual host integration. Keep pinn
 
 ## Coherent interface scope
 Preserve VDMS section hierarchy and workflow relationships across Platform, Operator and Application within the approved inventory, rather than isolated demo screens. React/TypeScript screens are reusable presentation implementations with explicit adapter boundaries. Keep routing and host-specific contracts separate from public synthetic preview; no claim of drop-in compatibility without host acceptance.
+
+## Owner-approved reusable layouts
+Separate AuthLayout and WorkspaceLayout from pages. Workspace shell owns stable Sidebar, Content, Footer, profile, appearance and notification slots; centralized typed navigation and branding configuration is the target, with host permissions determining availability. Do not duplicate shell per page. Existing preview shell remains imperative pending lifecycle-safe extraction. Auth adapter is asynchronous; public demo session is in memory, not security or host authentication. Existing ungated foundation preview is an independent component showcase.

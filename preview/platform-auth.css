@@ -1,0 +1,7 @@
+#platform-auth-mount[hidden],.aster-shell[hidden]{display:none!important}
+.aster-auth-layout{min-block-size:100dvh;display:grid;place-items:center;padding:var(--umds-space-4);box-sizing:border-box}
+.aster-auth-panel{inline-size:min(100%,28rem);min-inline-size:0;box-sizing:border-box;display:grid;gap:var(--umds-space-4)}
+.aster-auth-form{display:grid;gap:var(--umds-space-4)}
+.aster-auth-form .button{justify-self:start}
+.aster-auth-muted{color:var(--umds-color-muted)}
+.aster-auth-error{color:var(--umds-color-error)}
