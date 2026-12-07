@@ -1,3 +1,4 @@
+import {initPlatformSession} from './platform-session';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {CompaniesPage} from '../pages/companies';
@@ -9,3 +10,5 @@ function route(){const active=location.hash==='#companies';if(!active&&mount.que
  flushSync(()=>root.render(<CompaniesPage adapter={adapter} active={active}/>));
 }
 window.addEventListener('hashchange',route);route();
+
+initPlatformSession();

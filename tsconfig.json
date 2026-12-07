@@ -14,6 +14,7 @@
     "skipLibCheck": true
   },
   "include": [
+    "layouts/**/*.tsx",
     "pages/**/*.ts",
     "pages/**/*.tsx",
     "components/**/*.ts",
