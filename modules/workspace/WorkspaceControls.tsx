@@ -1,0 +1,13 @@
+// Pinned UMDS owns imperative control lifecycle after initial mount.
+export function MobileControls(){return <><button type="button" className="burger umds-mobile-burger" id="umdsMobileBurger" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false"><i className="fa-solid fa-bars" aria-hidden="true"></i></button><button type="button" className="umds-mobile-notifications umds-notification-trigger" data-umds-center="" aria-haspopup="dialog" aria-controls="umdsNotificationPopup" aria-expanded="false"  aria-label="Центр уведомлений, требуют внимания: 2"><i className="fa-solid fa-bell icon" aria-hidden="true"></i> <span className="umds-notification-count" data-umds-count="attention" data-count-kind="attention" aria-hidden="true">2</span></button><div className="umds-mobile-overlay" hidden></div>
+</>}
+export function NotificationControls(){return <>
+  
+  <button type="button" className="umds-desktop-notifications umds-notification-trigger"  data-umds-center="" aria-haspopup="dialog" aria-controls="umdsNotificationPopup" aria-expanded="false" aria-label="Центр уведомлений, требуют внимания: 2"><i className="fa-solid fa-bell icon" aria-hidden="true"></i> <span className="umds-notification-count" data-umds-count="attention" data-count-kind="attention" aria-hidden="true">2</span></button>
+  <section id="umdsNotificationPopup" className="umds-notification-panel umds-notification-center-popup umds-notification-popup" role="dialog" aria-labelledby="umdsPopupTitle" hidden>
+    <div className="umds-notification-actions"><strong id="umdsPopupTitle">Центр уведомлений</strong><button type="button" id="umdsPopupMore" data-notification-more="" aria-haspopup="menu" aria-label="Действия с уведомлениями" aria-expanded="false" aria-controls="umdsPopupActions"><i className="fa-solid fa-ellipsis" aria-hidden="true"></i></button><button type="button" id="umdsPopupClose" data-notification-close="" aria-label="Закрыть уведомления"><i className="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+    <div id="umdsPopupActions" className="umds-menu-list umds-notification-context" role="menu" aria-label="Действия с уведомлениями" hidden><button type="button" id="umdsSeenAll" role="menuitem" data-mark-all="">Прочитать всё</button></div>
+    <div className="umds-data-scroll umds-width-fluid umds-notification-grid-scroll" data-width="full" data-border="0" id="umdsRecentGridScroll"><table className="umds-data-grid umds-notification-grid" data-border="0" data-density="compact" aria-label="Последние уведомления"><tbody id="umdsRecentEvents" className="umds-notification-list"></tbody></table></div><a href="#notifications" id="umdsAllNotifications">Все уведомления</a>
+  </section>
+  
+</>}

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "esbuild preview/companies-entry.tsx --bundle --minify --define:process.env.NODE_ENV='\"production\"' --outfile=preview/companies.bundle.js",
+    "build": "esbuild preview/companies-entry.tsx --bundle --minify --define:process.env.NODE_ENV='\"production\"' --outfile=preview/companies.bundle.js && esbuild preview/workspace-entry.tsx --bundle --minify --define:process.env.NODE_ENV='\"production\"' --outfile=preview/workspace.bundle.js",
     "test": "playwright test"
   },
   "dependencies": {

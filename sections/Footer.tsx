@@ -1,0 +1,2 @@
+import {branding} from '../config/branding';
+export function Footer(){return (<footer className="umds-compact-footer"><span>© 2026 {branding.name} UI · Foundation</span><nav aria-label="Дополнительная навигация"><a href="../components/">Компоненты</a><a href="https://github.com/eznzz/asterisis-ui">Репозиторий</a><a href="https://github.com/eznzz/asterisis-ui/blob/main/CURRENT.md">Статус</a></nav></footer>);}
