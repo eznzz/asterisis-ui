@@ -16,7 +16,7 @@ export function AuthLayout({children,titleId,description}:{children:ReactNode;ti
   </aside>
   <main className="aster-auth-main" aria-labelledby={titleId}>
    <div className="aster-auth-box">
-    <div className="aster-auth-toolbar"><span className="aster-auth-muted">UI prototype / demo</span><button type="button" className="button secondary umds-width-intrinsic" aria-pressed={dark} onClick={toggleTheme}><i className={dark?'fa-solid fa-sun':'fa-solid fa-moon'} aria-hidden="true"/> {dark?'Светлая тема':'Тёмная тема'}</button></div>
+    <div className="aster-auth-toolbar"><span className="aster-auth-muted">UI prototype / demo</span><button type="button" className="button secondary umds-width-intrinsic" aria-pressed={dark} onClick={toggleTheme}>{dark?'Светлая тема':'Тёмная тема'}</button></div>
     <section className="aster-auth-panel">{children}</section>
     <p className="aster-auth-reference">Эталон оформления: <a href="../components/">UMDS · Components</a></p>
    </div>
