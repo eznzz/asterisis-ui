@@ -173,3 +173,5 @@ Write exclusively to Asterisis UI. VDMS and UMDS remain read-only, pinned, no up
 
 ## ASTERISIS-03.1.1 — React/TypeScript migration candidate
 Owner approved one TSX implementation per screen before scaling. Candidate branch converts synthetic P04/P05, retains pinned UMDS styles and Side Sheet controller with lifecycle cleanup, separates fixtures and typed synchronous demo adapter, adds typecheck/build before existing browser suite. No Notification Center linkage or P06/P07 added. Host async contract and actual compatibility remain open; no VDMS/UMDS writes. Base f64edc90107e56b41d03362bd2096e7157e69105; candidate CI, visual comparison and lockfile reproducibility not yet verified. Next: verify branch CI and visual parity, refine host adapter before integration-ready status.
+
+Candidate implementation commit d272941af6e9b59464e96a067c02c78cbd05c7ee triggered CI 47768105591 (in progress when observed). Follow-up corrects numeric JSX attributes; new CI pending.
