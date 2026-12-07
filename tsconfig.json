@@ -15,6 +15,9 @@
   },
   "include": [
     "layouts/**/*.tsx",
+    "sections/**/*.tsx",
+    "modules/**/*.tsx",
+    "config/**/*.ts",
     "pages/**/*.ts",
     "pages/**/*.tsx",
     "components/**/*.ts",

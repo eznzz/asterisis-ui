@@ -9,3 +9,5 @@ playwright-report/
 /theme/components/buttons.generated.css
 
 /preview/companies.bundle.js
+
+/preview/workspace.bundle.js

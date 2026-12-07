@@ -86,3 +86,14 @@ for(const width of [320,375,390,430]){
   if(width===390)await page.screenshot({path:info.outputPath('mobile-event-action.png')});
  });
 }
+
+test('React workspace composition keeps stable shell and navigation across routes',async({page})=>{
+ await page.goto('/preview/');const shell=page.locator('.aster-shell');await expect(shell).toHaveAttribute('data-aster-workspace','react');
+ await expect(shell.locator(':scope > .sidebar')).toHaveCount(1);await expect(shell.locator(':scope > .main > main.content')).toHaveCount(1);await expect(shell.locator(':scope > .main > footer')).toHaveCount(1);
+ await expect(shell.locator('.sidebar__nav a')).toHaveCount(3);await expect(shell.locator('.sidebar__nav [aria-disabled=true]')).toHaveCount(1);
+ await page.evaluate(()=>{window.__originalSidebar=document.querySelector('.sidebar');window.__originalFooter=document.querySelector('.umds-compact-footer')});
+ await shell.locator('.sidebar a[href="#companies"]').click();await expect(shell.locator('.sidebar a[href="#companies"]')).toHaveAttribute('aria-current','page');await expect(page.locator('#companies')).toBeVisible();
+ await shell.locator('.sidebar a[href="#overview"]').click();await expect(page.locator('#overview')).toBeVisible();
+ expect(await page.evaluate(()=>window.__originalSidebar===document.querySelector('.sidebar')&&window.__originalFooter===document.querySelector('.umds-compact-footer'))).toBeTruthy();
+ await page.locator('#userTrigger').click();await expect(page.locator('#umdsThemeOpen')).toBeVisible();
+});
