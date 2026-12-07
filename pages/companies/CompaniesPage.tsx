@@ -1,11 +1,11 @@
-import {useState,useRef,type FormEvent} from 'react';
+import {useState,useRef,useEffect,type FormEvent} from 'react';
 import {flushSync} from 'react-dom';
 import {useSideSheet} from '../../components/useSideSheet';
 import type {Company,CompanyStatus,CompaniesAdapter,Filter} from './types';
 const labels={draft:'Черновик',provisioning:'Подготовка',active:'Активна',suspended:'Приостановлена',disabled:'Отключена'};
 const tones={draft:'muted',provisioning:'warning',active:'success',suspended:'warning',disabled:'error'};
 function Badge({status}:{status:CompanyStatus}){return <span className="umds-badge" data-tone={tones[status]}><span className="umds-dot" aria-hidden="true"/>{labels[status]}</span>}
-export function CompaniesPage({adapter,active=true}:{adapter:CompaniesAdapter;active?:boolean}){
+export function CompaniesPage({adapter,active=true,onLoadedCompanies}:{adapter:CompaniesAdapter;active?:boolean;onLoadedCompanies?:(records:readonly Company[])=>void}){
  const [records,setRecords]=useState(()=>adapter.snapshot()),[filter,setFilter]=useState<Filter>('all'),[pendingFilter,setPendingFilter]=useState<Filter>('all'),[limit,setLimit]=useState(20),[selected,setSelected]=useState<number|null>(null);
  const [code,setCode]=useState(''),[name,setName]=useState(''),[error,setError]=useState(''),[errorField,setErrorField]=useState<'code'|'name'|null>(null),[discard,setDiscard]=useState(false),[message,setMessage]=useState('');
  const codeRef=useRef<HTMLInputElement>(null),nameRef=useRef<HTMLInputElement>(null),keepRef=useRef<HTMLButtonElement>(null),previousFocus=useRef<HTMLElement|null>(null),allowClose=useRef(false),refreshAfterClose=useRef(false);
@@ -13,6 +13,7 @@ export function CompaniesPage({adapter,active=true}:{adapter:CompaniesAdapter;ac
  const [detailRef,detail]=useSideSheet();
  const [createRef,create]=useSideSheet({onBeforeClose:()=>{if(allowClose.current||(!code&&!name))return true;if(!discard){previousFocus.current=document.activeElement as HTMLElement;flushSync(()=>setDiscard(true));keepRef.current?.focus()}return false},onClose:()=>{allowClose.current=false;setCode('');setName('');setDiscard(false);clearError();if(refreshAfterClose.current){refreshAfterClose.current=false;setRecords(adapter.snapshot());setFilter('all');setPendingFilter('all');setLimit(20);setMessage('Черновик создан в демонстрации.')}}});
  const matching=records.filter(r=>filter==='all'||r.status===filter),record=records.find(r=>r.id===selected);
+ useEffect(()=>{onLoadedCompanies?.(records.filter(r=>filter==='all'||r.status===filter).slice(0,limit))},[records,filter,limit,onLoadedCompanies]);
  function refresh(){setRecords(adapter.snapshot())}
  function load(){refresh();setFilter(pendingFilter);setLimit(20)}
  function more(){setLimit(n=>n+20);document.getElementById('company-load')?.focus()}

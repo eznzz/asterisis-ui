@@ -1,0 +1,10 @@
+#dashboard-mount[hidden]{display:none!important}
+.aster-dashboard-route>.content>:not(#dashboard-mount):not(.umds-liquid-sheet){display:none}
+.aster-dashboard{display:grid;gap:var(--umds-space-4);min-inline-size:0}
+.aster-dashboard header{display:grid;gap:var(--umds-space-2)}
+.aster-dashboard h2,.aster-dashboard h3,.aster-dashboard p{margin:0}
+.aster-dashboard-metric{display:grid;align-content:start;gap:var(--umds-space-2)}
+.aster-dashboard-metric h2{font-size:var(--umds-type-section-size);line-height:var(--umds-type-section-line);font-weight:var(--umds-type-section-weight)}
+.aster-dashboard-metric strong{font-size:var(--umds-type-page-title-size,2rem);font-variant-numeric:tabular-nums}
+.aster-dashboard-muted{color:var(--umds-color-muted)}
+.aster-dashboard-actions{display:flex;flex-wrap:wrap;gap:var(--umds-space-4);align-items:center;margin-block-end:var(--umds-space-2)}

@@ -10,8 +10,8 @@ export function initPlatformSession(){
  const root=createRoot(mount),adapter=createSyntheticPlatformAuth();let session:PlatformSession|null=null;
  function route(){
   shell.hidden=!session;mount.hidden=!!session;
-  if(!session){if(location.hash!=='#login')history.replaceState(null,'','#login');flushSync(()=>root.render(<PlatformLoginPage adapter={adapter} onAuthenticated={value=>{session=value;location.hash='#overview';route()}}/>))}
-  else{root.render(null);if(location.hash==='#login')location.hash='#overview'}
+  if(!session){if(location.hash!=='#login')history.replaceState(null,'','#login');flushSync(()=>root.render(<PlatformLoginPage adapter={adapter} onAuthenticated={value=>{session=value;location.hash='#dashboard';route()}}/>))}
+  else{root.render(null);if(location.hash==='#login')location.hash='#dashboard'}
  }
  logout.disabled=false;logout.removeAttribute('aria-disabled');
  logout.addEventListener('click',async()=>{await adapter.signOut();session=null;location.hash='#login';route()});
