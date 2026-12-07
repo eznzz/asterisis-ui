@@ -1,3 +1,4 @@
+import {OverviewCards} from '../../../components/OverviewCards';
 import type {CompanyStatus} from '../../companies/types';
 export type DashboardLanguage='ru'|'en'|'el';
 type Props={language:DashboardLanguage;loadedCompanies:readonly {status:CompanyStatus}[];onOpenCompanies:()=>void;onOpenProvisioning?:()=>void};
@@ -11,7 +12,7 @@ export function PlatformDashboard({language,loadedCompanies,onOpenCompanies,onOp
  return <section id="dashboard" className="aster-dashboard" lang={language} aria-labelledby="dashboard-title">
  <header><h1 className="umds-compact-title" id="dashboard-title">{t.title}</h1><p className="umds-compact-description">{t.subtitle}</p></header>
  <p className="aster-dashboard-muted">{t.demo}</p>
- <div className="umds-row umds-row--thirds">{metrics.map(m=><section key={m.id} className="umds-container umds-container--third aster-dashboard-metric"><h2>{m.label}</h2><strong data-dashboard-metric={m.id}>{m.value}</strong></section>)}</div>
+ <OverviewCards metrics={metrics} labelledBy="dashboard-title"/>
  <p className="aster-dashboard-muted">{t.note}</p>
  <div className="aster-dashboard-actions"><button type="button" className="button primary umds-width-intrinsic" onClick={onOpenCompanies}>{t.companies}</button>{onOpenProvisioning&&<button type="button" className="button secondary umds-width-intrinsic" onClick={onOpenProvisioning}>{t.operations}</button>}</div>
  <div className="umds-row"><section className="umds-container umds-container--half"><h3>{t.security}</h3><p>{t.securityText}</p></section><section className="umds-container umds-container--half"><h3>{t.system}</h3><p>{t.systemText}</p></section></div>

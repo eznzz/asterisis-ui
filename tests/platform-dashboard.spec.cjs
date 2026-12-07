@@ -10,3 +10,22 @@ test('Platform overview counts loaded records and follows directory pagination a
  await expect(metric(page,'loaded')).toHaveText('4');await expect(metric(page,'provisioning')).toHaveText('4');await expect(metric(page,'active')).toHaveText('0');
 });
 for(const width of [320,1440])test('Platform dashboard responsive '+width,async({page},info)=>{await page.setViewportSize({width,height:900});await login(page);await expect(page.locator('#dashboard-title')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();await page.screenshot({path:info.outputPath('dashboard-'+width+'.png'),fullPage:true})});
+
+for(const theme of ['light','dark'])test('Platform Dashboard Overview Cards match pinned UMDS '+theme,async({page},info)=>{
+ await page.setViewportSize({width:1440,height:900});await page.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});
+ await page.goto('/preview/#overview');await page.locator('#userTrigger').click();await page.locator('#umdsThemeOpen').click();await page.locator('input[name=umds-theme-choice][value='+theme+']').check();
+ await expect(page.locator('body')).toHaveClass(theme==='dark'?/\bdark\b/:/^(?!.*\bdark\b).*$/);
+ await login(page);await page.evaluate(()=>document.fonts.ready);
+ const cards=page.locator('#dashboard .umds-overview-grid[data-chart-variant=summary] > article.umds-overview-card');
+ await expect(cards).toHaveCount(3);await expect(page.locator('#dashboard .umds-chart,#dashboard svg')).toHaveCount(0);
+ const cardProps=['backgroundColor','color','borderTopWidth','borderTopLeftRadius','paddingTop','paddingLeft','rowGap','fontFamily','fontSize','fontWeight','lineHeight'];
+ const typeProps=['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','fontVariantNumeric','color'];
+ const sample=(locator,props)=>locator.evaluate((el,props)=>Object.fromEntries(props.map(p=>[p,getComputedStyle(el)[p]])),props);
+ const read=async card=>({card:await sample(card,cardProps),label:await sample(card.locator('.umds-overview-label'),typeProps),value:await sample(card.locator('.umds-overview-value'),typeProps)});
+ const actual=await read(cards.first());
+ await page.screenshot({path:info.outputPath('dashboard-overview-'+theme+'.png'),fullPage:true});
+ await page.goto('/components/#charts');await page.evaluate(()=>document.fonts.ready);
+ await expect(page.locator('body')).toHaveClass(theme==='dark'?/\bdark\b/:/^(?!.*\bdark\b).*$/);
+ const canonical=page.locator('#charts .umds-overview-grid[data-chart-variant=summary] > article.umds-overview-card').first();
+ expect(actual).toEqual(await read(canonical));
+});
