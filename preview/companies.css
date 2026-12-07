@@ -1,7 +1,7 @@
 /* Product composition only; all presentation tokens inherited from pinned UMDS. */
 .aster-companies{display:grid;gap:var(--umds-space-6);min-inline-size:0}
 .aster-companies[hidden],.aster-companies [hidden]{display:none!important}
-.aster-company-route>.content>:not(#companies):not(.umds-liquid-sheet){display:none}
+.aster-company-route>.content>:not(#companies-mount):not(.umds-liquid-sheet){display:none}
 .aster-company-heading,.aster-company-toolbar,.aster-company-actions{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--umds-space-3)}
 .aster-company-toolbar,.aster-company-actions{justify-content:flex-start}
 .aster-company-heading h1,.aster-company-panel h2,.aster-company-panel h3{margin:0}
@@ -32,3 +32,6 @@
  .aster-company-heading>button{inline-size:auto;max-inline-size:100%}
  .aster-company-toolbar .field{flex:1 1 10rem;max-inline-size:25rem}
 }
+
+#companies-mount[hidden]{display:none!important}
+#companies-mount{min-inline-size:0}

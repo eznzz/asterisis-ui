@@ -17,3 +17,6 @@ Visual acceptance is incremental and screen-scoped. It checks content coverage, 
 
 
 Record mutation and activity integration use a shared host adapter as specified in [Notification contract](NOTIFICATION_CONTRACT.md); no per-screen independent notification store or host business logic in theme.
+
+## React/TypeScript delivery (owner approved)
+Use one reusable TSX screen for preview and eventual host integration. Keep pinned UMDS CSS and lifecycle controllers, destroy bindings on unmount. Public adapters are generic and synthetic; host-specific mapping stays private. The pilot synchronous adapter is a migration boundary only; asynchronous host operations, permissions, errors and revision reconciliation require explicit acceptance before integration.
