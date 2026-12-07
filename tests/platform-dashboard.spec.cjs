@@ -29,3 +29,19 @@ for(const theme of ['light','dark'])test('Platform Dashboard Overview Cards matc
  const canonical=page.locator('#charts .umds-overview-grid[data-chart-variant=summary] > article.umds-overview-card').first();
  expect(actual).toEqual(await read(canonical));
 });
+
+test('Platform Dashboard retains reference information and no added analytics',async({page})=>{
+ await login(page);
+ const dashboard=page.locator('#dashboard');
+ await expect(dashboard.getByRole('heading',{name:'Обзор платформы'})).toBeVisible();
+ await expect(dashboard.locator('.umds-compact-description')).toHaveText('Управление Central и состояние доступных рабочих областей');
+ await expect(dashboard.locator('.umds-overview-label')).toHaveText(['Загружено компаний','Компаний в Provisioning','Активных среди загруженных']);
+ await expect(dashboard.getByText('Показатели рассчитаны по загруженным в браузере компаниям, а не по всей платформе.',{exact:true})).toBeVisible();
+ await expect(dashboard.getByRole('heading',{name:'Безопасность'})).toBeVisible();
+ await expect(dashboard.getByText('Подтверждение Reviewer и полномочия Platform Owner разделены.',{exact:true})).toBeVisible();
+ await expect(dashboard.getByRole('heading',{name:'Системные настройки'})).toBeVisible();
+ await expect(dashboard.getByText('Почта, диагностика и логи владельца находятся в отдельных разделах.',{exact:true})).toBeVisible();
+ await expect(dashboard.getByRole('button',{name:'Открыть компании'})).toBeVisible();
+ await expect(dashboard.getByRole('button',{name:'Открыть Provisioning'})).toHaveCount(0);
+ await expect(dashboard.locator('.umds-chart,svg')).toHaveCount(0);
+});
