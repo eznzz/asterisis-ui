@@ -11,3 +11,5 @@ playwright-report/
 /preview/companies.bundle.js
 
 /preview/workspace.bundle.js
+
+/tests/provisioning-harness.bundle.js

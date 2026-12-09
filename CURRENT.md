@@ -208,3 +208,6 @@ Content candidate CI #89 48/48 (26.0s). Owner requests full functional parity. R
 
 ## ASTERISIS-03.5 — Provisioning monitoring evidence candidate
 PR #9 merged 34be5778858f2192d709fa5e45c9edbd2aba5bae; final CI #92 (48251943171) 52/52 (28.4s), Pages success. Rechecked reference monitoring/status/audit components at unchanged VDMS pin. Add normalized status result, explicitly synthetic positive evidence/receipt/audit examples, missing/unavailable/forbidden/error distinction, independent verification guidance, locale timestamps, existing poll cleanup and terminal stop. No operator execution, no real data. Three new browser tests; 55 planned. Remaining host evidence mapping, bounded audit filtering, positive error/terminal/poll lifecycle tests, global locale, edit/activation, owner visual acceptance. Candidate CI pending.
+
+## ASTERISIS-03.5 — monitoring lifecycle tests
+CI #94 (48252920683) 55/55 (25.2s), build/typecheck pass. Add isolated test-only harness for actual ProvisioningPage with controllable synthetic reads and virtual browser clock; six lifecycle/error/terminal/cancellation checks, 61 tests expected. Harness bundled only by Playwright webServer; tests directory excluded from published Pages. Candidate CI pending. No host access, no external writes. Verify new CI before PR; live evidence mapping and visual acceptance remain open.
