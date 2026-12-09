@@ -50,9 +50,9 @@ test('Authorized demo owner opens provisioning, selects company and returns to t
  await login(page,'demo-owner');
  await page.getByRole('button',{name:'Открыть Provisioning'}).click();
  await expect(page.locator('#provisioning')).toBeVisible();
- await expect(page.locator('#provisioning tbody tr')).toHaveCount(4);
+ await expect(page.locator('#provisioning > .umds-row > section').first().locator('tbody tr')).toHaveCount(4);
  await expect(page.getByText('Для компании нет записи Provisioning в демонстрации.',{exact:true})).toBeVisible();
- const chosen=page.locator('#provisioning tbody tr').last().getByRole('button');const name=await chosen.innerText();await chosen.click();
+ const chosen=page.locator('#provisioning > .umds-row > section').first().locator('tbody tr').last().getByRole('button');const name=await chosen.innerText();await chosen.click();
  await page.getByRole('button',{name:'Посмотреть',exact:true}).click();await expect(page.locator('#company-detail')).toBeVisible();await expect(page.locator('#company-selected-name')).toHaveText(name);
 });
 test('Limited demo session cannot enter provisioning by fragment',async({page})=>{

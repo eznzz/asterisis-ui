@@ -10,3 +10,7 @@
 .aster-provision-route>.content>:not(#provisioning-mount):not(.umds-liquid-sheet){display:none}
 .aster-provision-region{display:grid;gap:var(--umds-space-3);min-inline-size:0;align-content:start}
 .aster-provision-region .umds-data-scroll{min-inline-size:0;overflow-x:auto}
+
+#provisioning-mount{min-inline-size:0}
+.aster-provision-region :is(dd,li){overflow-wrap:anywhere}
+.aster-provision-region .umds-data-scroll{max-inline-size:100%}
