@@ -5,3 +5,8 @@
 .aster-dashboard h2,.aster-dashboard h3,.aster-dashboard p{margin:0}
 .aster-dashboard-muted{color:var(--umds-color-muted)}
 .aster-dashboard-actions{display:flex;flex-wrap:wrap;gap:var(--umds-space-4);align-items:center;margin-block-end:var(--umds-space-2)}
+
+#provisioning-mount[hidden]{display:none!important}
+.aster-provision-route>.content>:not(#provisioning-mount):not(.umds-liquid-sheet){display:none}
+.aster-provision-region{display:grid;gap:var(--umds-space-3);min-inline-size:0;align-content:start}
+.aster-provision-region .umds-data-scroll{min-inline-size:0;overflow-x:auto}

@@ -1,5 +1,5 @@
 const {test,expect}=require('@playwright/test');
-async function login(page){await page.goto('/preview/?platform=demo#login');await page.getByLabel('Логин').fill('demo');await page.getByLabel('Пароль').fill('demo-only');await page.getByRole('button',{name:'Войти',exact:true}).click();await expect(page.locator('#dashboard')).toBeVisible()}
+async function login(page,account='demo'){await page.goto('/preview/?platform=demo#login');await page.getByLabel('Логин').fill(account);await page.getByLabel('Пароль').fill('demo-only');await page.getByRole('button',{name:'Войти',exact:true}).click();await expect(page.locator('#dashboard')).toBeVisible()}
 const metric=(page,id)=>page.locator('[data-dashboard-metric='+id+']');
 test('Platform overview counts loaded records and follows directory pagination and filter',async({page})=>{
  await login(page);await expect(metric(page,'loaded')).toHaveText('20');await expect(metric(page,'provisioning')).toHaveText('3');await expect(metric(page,'active')).toHaveText('7');
@@ -44,4 +44,27 @@ test('Platform Dashboard retains reference information and no added analytics',a
  await expect(dashboard.getByRole('button',{name:'Открыть компании'})).toBeVisible();
  await expect(dashboard.getByRole('button',{name:'Открыть Provisioning'})).toHaveCount(0);
  await expect(dashboard.locator('.umds-chart,svg')).toHaveCount(0);
+});
+
+test('Authorized demo owner opens provisioning, selects company and returns to the exact record',async({page})=>{
+ await login(page,'demo-owner');
+ await page.getByRole('button',{name:'Открыть Provisioning'}).click();
+ await expect(page.locator('#provisioning')).toBeVisible();
+ await expect(page.locator('#provisioning tbody tr')).toHaveCount(4);
+ await expect(page.getByText('Для компании нет записи Provisioning в демонстрации.',{exact:true})).toBeVisible();
+ const chosen=page.locator('#provisioning tbody tr').last().getByRole('button');const name=await chosen.innerText();await chosen.click();
+ await page.getByRole('button',{name:'Посмотреть',exact:true}).click();await expect(page.locator('#company-detail')).toBeVisible();await expect(page.locator('#company-selected-name')).toHaveText(name);
+});
+test('Limited demo session cannot enter provisioning by fragment',async({page})=>{
+ await login(page);await page.evaluate(()=>location.hash='#provisioning');await expect(page).toHaveURL(/#dashboard$/);await expect(page.locator('#provisioning')).toHaveCount(0);
+});
+test('Dashboard language stays selected through linked provisioning navigation',async({page})=>{
+ await login(page,'demo-owner');await page.locator('#platform-language').selectOption('en');await expect(page.locator('#dashboard-title')).toHaveText('Platform overview');
+ await page.getByRole('button',{name:'Open provisioning'}).click();await expect(page.locator('#provisioning-title')).toHaveText('Tenant provisioning');await page.locator('#platform-language').selectOption('el');await expect(page.locator('#provisioning-title')).toHaveText('Ενεργοποίηση και Provisioning');
+ await page.locator('.sidebar a[href="#dashboard"]').click();await expect(page.locator('#dashboard-title')).toHaveText('Επισκόπηση πλατφόρμας');await expect(metric(page,'loaded')).toHaveText('20');
+});
+test('Creation prepends to already loaded subset without discarding records',async({page})=>{
+ await login(page);await page.getByRole('button',{name:'Открыть компании'}).click();await page.locator('#company-next').click();await expect(page.locator('#company-rows tr')).toHaveCount(25);
+ await page.locator('#company-new').click();await page.locator('#company-code').fill('dashboard-parity-draft');await page.locator('#company-name').fill('Dashboard parity draft');await page.locator('#company-save').click();
+ await expect(page.locator('#company-detail')).toBeHidden();await expect(page.locator('#company-rows tr')).toHaveCount(26);await page.locator('.sidebar a[href="#dashboard"]').click();await expect(metric(page,'loaded')).toHaveText('26');await expect(metric(page,'active')).toHaveText('9');
 });
