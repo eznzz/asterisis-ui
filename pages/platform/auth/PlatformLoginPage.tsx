@@ -17,5 +17,5 @@ export function PlatformLoginPage({adapter,onAuthenticated}:{adapter:PlatformAut
  <div className="field umds-width-bounded"><label htmlFor="platform-password">Пароль</label><input id="platform-password" name="password" type="password" value={password} onChange={e=>{setPassword(e.target.value);setError('')}} required autoComplete="current-password" disabled={pending}/></div>
  {error&&<p role="alert" className="aster-auth-error">{error}</p>}
  <button className="button primary umds-width-intrinsic" type="submit" disabled={pending}><i className="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"/> {pending?'Вход…':'Войти'}</button>
- </form><p className="hint umds-hint--grouped">Только синтетические данные: demo / demo-only. Не вводите реальные учётные данные VDMS.</p></AuthLayout>;
+ </form><p className="hint umds-hint--grouped">Только синтетические данные: demo / demo-only; demo-owner / demo-only. Не вводите реальные учётные данные VDMS.</p></AuthLayout>;
 }
